@@ -334,6 +334,7 @@ main>section>.wrap{width:100%}
 .ph .ill::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(20,36,60,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(20,36,60,.06) 1px,transparent 1px);background-size:22px 22px}
 .ph .ill svg{position:absolute;inset:14% 16%;width:68%;height:72%}
 .ph .badge{position:absolute;left:14px;top:14px;background:rgba(243,241,234,.94);color:var(--navy);font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px}
+.ph .badge-feat{position:absolute;right:14px;top:14px;background:var(--navy);color:var(--glow);border:1px solid rgba(233,201,140,.4);font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;letter-spacing:.03em;box-shadow:0 8px 20px -6px rgba(20,36,60,.65)}
 .pc .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .pc .price{font-weight:800;font-size:21px;color:var(--navy);letter-spacing:-.02em;white-space:nowrap}
 .pc h3{font-size:18.5px;line-height:1.3}

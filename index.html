@@ -102,39 +102,37 @@ body.menu-open .burger i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
 body.menu-open .burger i:nth-child(2){opacity:0}
 body.menu-open .burger i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
 
-/* Section 1: What is Prime Group */
-.hero{min-height:calc(100svh - 46px);display:flex;align-items:center;padding:86px 0 34px;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,3.5vw,56px);align-items:center}
-.hero h1{font-size:clamp(36px,4vw,56px);color:var(--navy);line-height:1.08}
-.hero .lead{font-size:clamp(17.5px,1.3vw,20px);color:var(--ink-2);max-width:54ch;margin:18px 0 28px;line-height:1.68}
+/* Section 1: What is Prime Group — Full-Screen Karachi 4K Drone Background Video */
+.hero{min-height:calc(100svh - 46px);display:flex;align-items:center;padding:104px 0 48px;overflow:hidden;position:relative;background:var(--navy) url('karachi_dha6_mansion.jpg') center/cover no-repeat;color:#F3F1EA;isolation:isolate}
+.hero::before{display:none}
+.hero-bg-vid{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.hero-bg-vid iframe{position:absolute;top:50%;left:50%;width:max(100%,177.78vh);height:max(100%,56.25vw);transform:translate(-50%,-50%) scale(1.12);border:0;pointer-events:none}
+.hero-bg-vid::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(20,36,60,.88) 0%,rgba(20,36,60,.72) 52%,rgba(20,36,60,.42) 100%)}
+.hero .wrap{position:relative;z-index:2}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,3.5vw,56px);align-items:end}
+.hero .kicker{color:var(--glow)}
+.hero h1{font-size:clamp(38px,4.4vw,62px);color:#F3F1EA;line-height:1.06;text-shadow:0 8px 30px rgba(0,0,0,.35)}
+.hero .lead{font-size:clamp(18px,1.35vw,21px);color:var(--mist);max-width:56ch;margin:20px 0 26px;line-height:1.68}
+.hero .trust-pills span{background:rgba(243,241,234,.12);border-color:rgba(243,241,234,.28);color:#F3F1EA;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hero .trust-pills span b{color:var(--glow)}
+.hero .btn-p{background:#F3F1EA;color:var(--navy)}
+.hero .btn-p:hover{background:#fff}
+.hero .btn-o{border-color:rgba(243,241,234,.45);color:#F3F1EA;background:rgba(20,36,60,.35);backdrop-filter:blur(6px)}
+.hero .btn-o:hover{border-color:#F3F1EA;background:rgba(243,241,234,.12)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px;border-top:1px solid rgba(20,36,60,.15)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px;border-top:1px solid rgba(243,241,234,.24);max-width:620px}
 .stat{padding:18px 16px 0 0}
-.stat+.stat{padding-left:20px;border-left:1px solid rgba(20,36,60,.15)}
-.stat b{display:block;font-weight:800;font-size:clamp(28px,2.8vw,42px);letter-spacing:-.03em;line-height:1.05;color:var(--navy);font-variant-numeric:tabular-nums}
-.stat span{font-size:15.5px;color:var(--ink-2);font-weight:500}
+.stat+.stat{padding-left:20px;border-left:1px solid rgba(243,241,234,.24)}
+.stat b{display:block;font-weight:800;font-size:clamp(30px,3vw,44px);letter-spacing:-.03em;line-height:1.05;color:var(--glow);font-variant-numeric:tabular-nums}
+.stat span{font-size:15.5px;color:#F3F1EA;font-weight:500}
 .pillars{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;font-size:16px;font-weight:600}
-.pillars a{text-decoration:none;color:var(--ink-2);border-bottom:1px solid rgba(20,36,60,.25);padding-bottom:3px;transition:color .25s,border-color .25s}
-.pillars a:hover{color:var(--navy);border-color:var(--navy)}
-.draw-wrap{position:relative;aspect-ratio:16/9.5;width:100%;max-width:none;margin-left:0}
-@media (min-width:1081px){.draw-wrap{height:min(72svh,660px);aspect-ratio:auto}}
-.hero-visual{position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;border:1px solid rgba(20,36,60,.22);background:var(--navy) url('karachi_dha6_mansion.jpg') center/cover no-repeat;box-shadow:0 36px 70px -40px rgba(20,36,60,.55)}
-.hero-visual iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform:scale(1.18);pointer-events:none}
-.hero-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,36,60,.08) 0%,rgba(20,36,60,.48) 100%);pointer-events:none}
-.hero-inset{position:absolute;left:-24px;bottom:20px;z-index:3;width:168px;border-radius:16px;overflow:hidden;border:2px solid #F3F1EA;box-shadow:0 20px 44px -18px rgba(20,36,60,.65);background:var(--navy)}
-.hero-inset img{width:100%;height:104px;object-fit:cover;display:block}
-.hero-inset span{display:block;padding:7px 10px;font-size:11.5px;font-weight:700;color:#F3F1EA;background:var(--navy)}
-.hero-badge{position:absolute;right:16px;bottom:16px;z-index:3;padding:10px 14px;border-radius:12px;background:rgba(20,36,60,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(243,241,234,.22);color:#F3F1EA;font-size:12.5px;font-weight:600;text-align:right}
-.hero-badge b{display:block;color:var(--glow);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
-@media (max-width:1080px){.hero-inset{left:12px;bottom:12px;width:136px}.hero-inset img{height:82px}}
-@media (max-width:600px){.hero-inset{display:none}.hero-badge{left:10px;right:10px;bottom:10px;text-align:left;padding:8px 12px;font-size:11.5px}}
-.bp{fill:none;stroke:var(--navy);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.bp.thin{stroke:#6A85AB;stroke-width:1}
-.win{fill:url(#glow);opacity:0}
-.mass{fill:#E6E4D8;opacity:0}
-.anno{fill:#6A85AB;font:600 11.5px var(--sans);letter-spacing:.02em}
-.anno.big{fill:var(--ink-2);font-size:12px}
+.pillars a{text-decoration:none;color:var(--mist);border-bottom:1px solid rgba(243,241,234,.35);padding-bottom:3px;transition:color .25s,border-color .25s}
+.pillars a:hover{color:var(--glow);border-color:var(--glow)}
+.hero-side-card{justify-self:end;align-self:end;max-width:340px;padding:18px 22px;border-radius:18px;background:rgba(20,36,60,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(233,201,140,.3);color:#F3F1EA}
+.hero-side-card b{display:block;color:var(--glow);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.hero-side-card p{margin:0;font-size:14.5px;color:var(--mist);line-height:1.5}
 .scroll-cue{display:none}
+@media (max-width:1080px){.hero-side-card{display:none}}
 
 /* Section 2: Legacy */
 .legacy{background:var(--navy);color:var(--chalk);position:relative;overflow:hidden}
@@ -295,6 +293,9 @@ form.inq .btn-p:hover{background:var(--navy-2)}
 <main>
 <!-- SECTION 1 — WHAT IS PRIME GROUP -->
 <section class="sheet hero" id="what">
+  <div class="hero-bg-vid" aria-hidden="true">
+    <iframe src="https://www.youtube.com/embed/mHOq6pZRzQc?autoplay=1&mute=1&loop=1&playlist=mHOq6pZRzQc&controls=0&rel=0&modestbranding=1&playsinline=1&showinfo=0" title="Karachi 4K Aerial Drone View" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
   <div class="wrap hero-grid">
     <div>
       <p class="kicker rv">What is Prime Group</p>
@@ -317,17 +318,11 @@ form.inq .btn-p:hover{background:var(--navy-2)}
       </div>
     </div>
 
-    <div class="draw-wrap">
-      <div class="hero-visual">
-        <iframe src="https://www.youtube.com/embed/2US8iZk-Z8o?autoplay=1&mute=1&loop=1&playlist=2US8iZk-Z8o&controls=0&rel=0&modestbranding=1&playsinline=1&showinfo=0" title="Clifton &amp; DHA Karachi Drone View" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
-      <div class="hero-badge" id="heroBadge">
-        <b>Clifton &amp; DHA · Karachi</b>
-        Real Aerial Showcase · Est. 1986
-      </div>
+    <div class="hero-side-card rv">
+      <b>DHA · Clifton · Karachi</b>
+      <p>Verified residential &amp; commercial brokerage, turnkey builds &amp; Prime Ceramics finishes since 1986.</p>
     </div>
   </div>
-  <div class="scroll-cue" aria-hidden="true"></div>
 </section>
 
 <!-- SECTION 2 — OUR LEGACY -->
@@ -441,9 +436,7 @@ const setOn = i => ms.forEach((m, k) => m.classList.toggle("on", k <= i));
 if (PG.hasG) {
   const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
   tl.from("#h1 .line-mask>span", { yPercent: 110, rotationX: 16, transformPerspective: 900, duration: 1, stagger: .11 })
-    .fromTo("#what .rv", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .85, stagger: .09 }, "-=.65")
-    .fromTo(".hero-visual", { scale: 1.06, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.2, ease: "power3.out" }, .15)
-    .from("#heroBadge", { y: 18, opacity: 0, duration: .8 }, "-=.65");
+    .fromTo("#what .rv", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .85, stagger: .09 }, "-=.65");
   gsap.to(".ghost", { xPercent: -18, ease: "none", scrollTrigger: { trigger: "#legacy", start: "top bottom", end: "bottom top", scrub: true } });
 
   const mm = gsap.matchMedia();

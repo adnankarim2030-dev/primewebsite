@@ -4,13 +4,13 @@
 (function () {
   const IMG_BASE = "../";
   const P = [
-    { id: 1, title: "Crescent Bay Sea-View Suite", type: "Apartment", cr: 12.15, beds: "3", baths: "4", area: "2,850 Sq. Ft.", loc: "DHA Phase 8, Karachi", hood: "DHA", img: "karachi_clifton_apt.jpg" },
-    { id: 2, title: "DHA Phase 8 Corner Bungalow", type: "House", cr: 14.5, beds: "5", baths: "6", area: "500 Sq. Yd.", loc: "DHA Phase 8, Zone B, Karachi", hood: "DHA", img: "karachi_dha_villa.jpg" },
+    { id: 1, title: "Crescent Bay Sea-View Suite", type: "Apartment", cr: 12.15, beds: "3", baths: "4", area: "2,850 Sq. Ft.", loc: "DHA Phase 8, Karachi", hood: "DHA", img: "karachi_clifton_apt.jpg", featured: true },
+    { id: 2, title: "DHA Phase 8 Corner Bungalow", type: "House", cr: 14.5, beds: "5", baths: "6", area: "500 Sq. Yd.", loc: "DHA Phase 8, Zone B, Karachi", hood: "DHA", img: "karachi_dha_villa.jpg", featured: true },
     { id: 3, title: "Bahria Precinct 10-A Villa", type: "Villa", cr: 3.9, beds: "4", baths: "4", area: "250 Sq. Yd.", loc: "Bahria Town, Karachi", hood: "Bahria Town", img: "karachi_bahria_villa.jpg" },
     { id: 4, title: "PECHS Block 6 Sky Residence", type: "Apartment", cr: 3.25, beds: "3", baths: "3", area: "1,850 Sq. Ft.", loc: "PECHS Block 6, Karachi", hood: "PECHS", img: "karachi_pechs_tower.jpg" },
-    { id: 5, title: "Khayaban-e-Ittehad Mansion", type: "Bungalow", cr: 32, beds: "6", baths: "7", area: "1,000 Sq. Yd.", loc: "DHA Phase 6, Karachi", hood: "DHA", img: "karachi_dha6_mansion.jpg" },
-    { id: 6, title: "Clifton Marine Corporate Floor", type: "Commercial", cr: 28, beds: "Grade-A", baths: "4", area: "3,200 Sq. Ft.", loc: "Clifton Block 4, Karachi", hood: "Clifton", img: "karachi_corporate_tower.jpg" },
-    { id: 7, title: "Clifton Sea-View Penthouse", type: "Penthouse", cr: 18.75, beds: "4", baths: "5", area: "4,200 Sq. Ft.", loc: "Clifton Block 2, Karachi", hood: "Clifton", img: "karachi_clifton_penthouse.jpg" },
+    { id: 5, title: "Khayaban-e-Ittehad Mansion", type: "Bungalow", cr: 32, beds: "6", baths: "7", area: "1,000 Sq. Yd.", loc: "DHA Phase 6, Karachi", hood: "DHA", img: "karachi_dha6_mansion.jpg", featured: true },
+    { id: 6, title: "Clifton Marine Corporate Floor", type: "Commercial", cr: 28, beds: "Grade-A", baths: "4", area: "3,200 Sq. Ft.", loc: "Clifton Block 4, Karachi", hood: "Clifton", img: "karachi_corporate_tower.jpg", featured: true },
+    { id: 7, title: "Clifton Sea-View Penthouse", type: "Penthouse", cr: 18.75, beds: "4", baths: "5", area: "4,200 Sq. Ft.", loc: "Clifton Block 2, Karachi", hood: "Clifton", img: "karachi_clifton_penthouse.jpg", featured: true },
     { id: 8, title: "DHA Phase 7 Designer Villa", type: "Bungalow", cr: 11.2, beds: "5", baths: "5", area: "500 Sq. Yd.", loc: "DHA Phase 7, Karachi", hood: "DHA", img: "karachi_turnkey_bungalow.jpg" },
     { id: 9, title: "DHA Phase 5 Executive Home", type: "House", cr: 16.5, beds: "5", baths: "6", area: "500 Sq. Yd.", loc: "DHA Phase 5, Karachi", hood: "DHA", img: "karachi_dha_villa.jpg" },
     { id: 10, title: "Bahadurabad Luxury Flat", type: "Apartment", cr: 4.1, beds: "4", baths: "4", area: "2,400 Sq. Ft.", loc: "Bahadurabad, Karachi", hood: "Bahadurabad", img: "karachi_pechs_tower.jpg" },
@@ -38,7 +38,7 @@
   if (!document.getElementById("pgGlow")) document.body.insertAdjacentHTML("afterbegin", defs);
 
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const photo = p => `<div class="ph"><img src="${esc(IMG_BASE + p.img)}" alt="${esc(p.title)}" loading="lazy" onerror="this.parentElement.classList.add('noimg')"><div class="ill">${ILL[p.cat]}</div><span class="badge">${p.purpose === "rent" ? "For rent" : "For sale"} · ${esc(p.type)}</span></div>`;
+  const photo = p => `<div class="ph"><img src="${esc(IMG_BASE + p.img)}" alt="${esc(p.title)}" loading="lazy" onerror="this.parentElement.classList.add('noimg')"><div class="ill">${ILL[p.cat]}</div><span class="badge">${p.purpose === "rent" ? "For rent" : "For sale"} · ${esc(p.type)}</span>${p.featured ? `<span class="badge-feat">★ Featured</span>` : ""}</div>`;
   const specs = p => `<div class="specs">${p.cat === "plots" ? "" : `<span>${I.bed}${esc(p.beds)}${/^\d/.test(p.beds) ? " beds" : ""}</span><span>${I.bath}${esc(p.baths)} baths</span>`}<span>${I.area}${esc(p.area)}</span></div>`;
   const card = p => `<button class="pc rv" type="button" data-id="${p.id}" aria-label="View details: ${esc(p.title)}">${photo(p)}<div class="bd"><div class="price">${fmt(p)}</div><h3>${esc(p.title)}</h3><div class="loc">${I.pin}${esc(p.loc)}</div>${specs(p)}</div></button>`;
 
