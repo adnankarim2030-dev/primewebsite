@@ -15,16 +15,10 @@
 <link rel="stylesheet" href="assets/prime.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,26px)}
-.band.navy .svc-grid .card{background:rgba(243,241,234,.05);border:1px solid rgba(233,201,140,.22);border-top:3px solid var(--glow)}
-.band.navy .svc-grid .card h3{color:#F3F1EA}
-.band.navy .svc-grid .card p{color:var(--mist)}
-.band.navy .svc-grid .ico{background:rgba(233,201,140,.14);color:var(--glow)}
-.band.navy .svc-grid .cta-card{background:var(--cream);border-top:3px solid var(--glow);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
-.band.navy .svc-grid .cta-card h3{color:var(--navy)}
-.band.navy .svc-grid .cta-card p{color:var(--ink-2)}
-@media (max-width:1080px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.svc-grid{grid-template-columns:minmax(0,1fr)}}
+.split+.split{margin-top:clamp(54px,6.5vw,88px)}
+.band.navy .tlink{color:var(--glow)}
+.band.navy .panel.photo{border-color:rgba(233,201,140,.25)}
+.band.navy .kicker{color:var(--glow)}
 </style>
 </head>
 <body data-page="services">
@@ -62,7 +56,7 @@
       <div><p class="kicker rv">Core services</p><h2 class="rv">Every great property decision begins with the right advice.</h2></div>
       <p class="lead rv">Get expert guidance tailored to your needs, goals, and aspirations.</p>
     </div>
-    <div class="svc-grid" id="core-grid"></div>
+    <div id="core-splits"></div>
   </div>
 </section>
 
@@ -72,7 +66,7 @@
       <div><p class="kicker rv">What we offer</p><h2 class="rv">Everything around your property, handled</h2></div>
       <p class="lead rv">Beyond buying, selling and building, we take care of the services that usually fall between the cracks.</p>
     </div>
-    <div class="svc-grid" id="offer"></div>
+    <div id="offer-splits"></div>
   </div>
 </section>
 
@@ -105,32 +99,45 @@
 <script src="assets/prime.js"></script>
 <script>
 {
-  const C=[
-    ["doc","Documentation","Simplifying the paperwork behind every property transaction. We help you navigate documentation with clarity, accuracy, and confidence."],
-    ["chart","Investment","Turn opportunities into informed investment decisions. We help you identify properties aligned with your financial goals and long-term vision."],
-    ["crane","Construction","Bringing your vision to life with quality craftsmanship and attention to detail. Creating spaces built to stand the test of time."],
-    ["user","Dedicated Brokerage","A dedicated property expert by your side at every step. From finding the right property to closing the deal, we make the journey seamless."],
-    ["handshake","Property Trading","Connecting the right properties with the right people. We simplify buying and selling through market knowledge and professional guidance."],
-    ["calendar","Project Management","From initial planning to final execution, we oversee every stage of your project with a focus on quality, efficiency, and timely delivery."]
-  ];
-  document.getElementById("core-grid").innerHTML=C.map(([i,t,d])=>`<article class="card rv"><div class="ico">${PG.ic[i]}</div><h3>${t}</h3><p>${d}</p></article>`).join("");
+  const mkSplit = (list) => list.map(([k, t, d, img, tag, href, cta], idx) => `
+    <div class="split${idx % 2 ? " flip" : ""}">
+      <div>
+        <p class="kicker rv">${k}</p>
+        <h2 class="rv" style="font-size:clamp(26px,2.8vw,38px)">${t}</h2>
+        <p class="lead rv" style="margin-top:16px">${d}</p>
+        <p class="rv" style="margin-top:26px"><a class="tlink" href="${href}">${cta} ${PG.ic.arr}</a></p>
+      </div>
+      <div class="panel photo rv"><img src="${img}" alt="${t}" loading="lazy"><span class="tag">${tag}</span></div>
+    </div>`).join("");
 
-  const O=[
-    ["home","Property listings","Verified homes, plots and commercial space for sale and rent."],
-    ["users","Expert consultation","Advice from people who have worked Karachi's market for decades."],
-    ["key","Property management","Buying, selling and renting handled on your behalf."],
-    ["truck","Relocation assistance","Help settling in when you move within Pakistan."],
-    ["spark","Smart solutions","Strategies tailored to buyers, sellers and investors."],
-    ["doc","Documentation","Title checks, transfers and the paperwork in between."],
-    ["chart","Financing guidance","Instalment planning and bank-ready verified titles."]
+  const CORE = [
+    ["01 · Core Service", "Documentation", "Simplifying the paperwork behind every property transaction. We help you navigate documentation with clarity, accuracy, and confidence.", "karachi_architectural_design.jpg", "Clarity & accuracy", "contact-us.html", "Talk to our documentation desk"],
+    ["02 · Core Service", "Investment", "Turn opportunities into informed investment decisions. We help you identify properties aligned with your financial goals and long-term vision.", "karachi_corporate_tower.jpg", "Long-term growth", "find-property.html", "Explore verified opportunities"],
+    ["03 · Core Service", "Construction", "Bringing your vision to life with quality craftsmanship and attention to detail. Creating spaces built to stand the test of time.", "karachi_highrise_build.jpg", "Quality craftsmanship", "construction.html", "Explore construction & builds"],
+    ["04 · Core Service", "Dedicated Brokerage", "A dedicated property expert by your side at every step. From finding the right property to closing the deal, we make the journey seamless.", "karachi_dha6_mansion.jpg", "End-to-end guidance", "find-property.html", "Browse verified listings"],
+    ["05 · Core Service", "Property Trading", "Connecting the right properties with the right people. We simplify buying and selling through market knowledge and professional guidance.", "karachi_clifton_penthouse.jpg", "Buying & selling", "list-property.html", "List or trade a property"],
+    ["06 · Core Service", "Project Management", "From initial planning to final execution, we oversee every stage of your project with a focus on quality, efficiency, and timely delivery.", "karachi_construction_site.jpg", "Timely delivery", "construction.html#quote", "Request a project consultation"]
   ];
-  document.getElementById("offer").innerHTML=O.map(([i,t,d])=>`<article class="card rv"><div class="ico">${PG.ic[i]}</div><h3>${t}</h3><p>${d}</p></article>`).join("")+
-   `<article class="card cta-card rv"><div><div class="ico" style="background:var(--navy);color:#F3F1EA">${PG.ic.wa}</div><h3>Free consultation</h3><p>Meet our experts with no obligation.</p></div><a class="tlink" href="contact-us.html">Book now ${PG.ic.arr}</a></article>`;
+  document.getElementById("core-splits").innerHTML = mkSplit(CORE);
 
-  if(PG.hasG){
-    const cards=document.querySelectorAll("#core-grid .rv, #offer .rv");
-    gsap.set(cards,{opacity:0,y:34,rotationX:10,scale:.97,transformPerspective:1000});
-    ScrollTrigger.batch(cards,{start:"top 90%",once:true,onEnter:e=>gsap.to(e,{opacity:1,y:0,rotationX:0,scale:1,duration:.85,stagger:.07,ease:"power3.out"})});
+  const OFFER = [
+    ["What we offer · 01", "Property listings", "Verified homes, plots and commercial space for sale and rent.", "karachi_clifton_apt.jpg", "Title-verified inventory", "find-property.html", "See current listings"],
+    ["What we offer · 02", "Expert consultation", "Advice from people who have worked Karachi's market for decades.", "karachi_about_hq.jpg", "Direct Karachi advisors", "contact-us.html", "Book a free consultation"],
+    ["What we offer · 03", "Property management", "Buying, selling and renting handled on your behalf.", "karachi_dha_villa.jpg", "Hands-free management", "contact-us.html", "Enquire about management"],
+    ["What we offer · 04", "Relocation assistance", "Help settling in when you move within Pakistan.", "karachi_bahria_villa.jpg", "Seamless settling-in", "contact-us.html", "Get relocation support"],
+    ["What we offer · 05", "Smart solutions", "Strategies tailored to buyers, sellers and investors.", "karachi_pechs_tower.jpg", "Tailored strategies", "contact-us.html", "Talk to an advisor"],
+    ["What we offer · 06", "Documentation", "Title checks, transfers and the paperwork in between.", "karachi_architectural_design.jpg", "Verified before you sign", "contact-us.html", "Verify a property title"],
+    ["What we offer · 07", "Financing guidance", "Instalment planning and bank-ready verified titles.", "karachi_turnkey_bungalow.jpg", "Bank-ready titles", "contact-us.html", "Request financing guidance"]
+  ];
+  document.getElementById("offer-splits").innerHTML = mkSplit(OFFER);
+
+  if (PG.hasG) {
+    const els = document.querySelectorAll("#core-splits .rv, #offer-splits .rv");
+    gsap.set(els, { opacity: 0, y: 34, rotationX: 10, transformPerspective: 1000 });
+    ScrollTrigger.batch(els, { start: "top 90%", once: true, onEnter: e => gsap.to(e, { opacity: 1, y: 0, rotationX: 0, duration: .85, stagger: .08, ease: "power3.out" }) });
+    document.querySelectorAll("#core-splits .panel.photo img, #offer-splits .panel.photo img").forEach(img => {
+      gsap.fromTo(img, { scale: 1.12 }, { scale: 1, duration: 1.15, ease: "power3.out", scrollTrigger: { trigger: img.closest(".panel"), start: "top 88%", once: true } });
+    });
   }
 }
 </script>
