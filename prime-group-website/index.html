@@ -135,26 +135,28 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg
 @media (max-width:1080px){.hero-side-card{display:none}}
 
 /* Section 2: Legacy */
-.legacy{background:var(--navy);color:var(--chalk);position:relative;overflow:hidden}
-.legacy-head{padding-top:100px;padding-bottom:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:end}
+.legacy{background:var(--navy);color:var(--chalk);position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.legacy-head{padding-top:84px;padding-bottom:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:end}
+.legacy-head h2,.legacy h2,.legacy h3{color:#F3F1EA}
 .legacy-head h2{font-size:clamp(32px,3.8vw,54px)}
-.legacy .kicker{color:var(--line)}
+.legacy .kicker{color:var(--glow)}
 .legacy-head p{color:var(--mist);max-width:46ch;margin:0}
 .ghost{position:absolute;right:-2vw;top:40px;font-weight:800;font-size:clamp(160px,26vw,420px);line-height:.8;color:rgba(127,166,214,.07);pointer-events:none;user-select:none}
-.rail{position:relative;margin:0 max(5vw,20px);height:1px;background:rgba(127,166,214,.22)}
-.rail i{position:absolute;inset:0;background:var(--chalk);transform-origin:left;transform:scaleX(0)}
-.track{display:flex;gap:0;padding:0 clamp(80px,18vw,280px) 90px 0}
-.ms{flex:0 0 min(46vw,560px);padding:44px max(5vw,20px) 0;position:relative}
-.ms::before{content:"";position:absolute;top:-6px;left:max(5vw,20px);width:11px;height:11px;border-radius:50%;background:var(--navy);border:1.5px solid var(--line);transition:background .4s,border-color .4s}
-.ms.on::before{background:var(--chalk);border-color:var(--chalk)}
-.ms .yr{font-weight:800;letter-spacing:-.04em;font-size:clamp(64px,7vw,112px);line-height:.9;color:rgba(244,246,249,.28);transition:color .5s;font-variant-numeric:lining-nums}
-.ms.on .yr{color:#fff}
-.ms h3{font-size:clamp(22px,2vw,28px);margin:18px 0 10px}
-.ms p{color:var(--mist);max-width:42ch;margin:0;font-size:17px;line-height:1.68}
-.ms svg{width:200px;height:120px;margin-top:30px;display:block}
+.rail{position:relative;margin:0 max(5vw,20px);height:2px;background:rgba(127,166,214,.25)}
+.rail i{position:absolute;inset:0;background:var(--glow);transform-origin:left;transform:scaleX(0)}
+.track{display:flex;gap:0;padding:0 0 48px}
+.ms{flex:0 0 max(25%,360px);padding:38px clamp(20px,3vw,42px) 0;position:relative;opacity:.42;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.ms.on{opacity:1}
+.ms::before{content:"";position:absolute;top:-6px;left:clamp(20px,3vw,42px);width:12px;height:12px;border-radius:50%;background:var(--navy);border:2px solid var(--line);transition:background .4s,border-color .4s,box-shadow .4s}
+.ms.on::before{background:var(--glow);border-color:var(--glow);box-shadow:0 0 0 5px rgba(233,201,140,.25)}
+.ms .yr{font-weight:800;letter-spacing:-.04em;font-size:clamp(54px,5.5vw,92px);line-height:.92;color:rgba(244,246,249,.35);transition:color .5s;font-variant-numeric:lining-nums}
+.ms.on .yr{color:#F3F1EA}
+.ms h3{font-size:clamp(21px,1.8vw,26px);margin:16px 0 10px;color:#F3F1EA}
+.ms p{color:var(--mist);max-width:40ch;margin:0;font-size:16px;line-height:1.65}
+.ms svg{width:170px;height:96px;margin-top:22px;display:block}
 .ms svg .bp{stroke:var(--line)}
-.ms.on svg .bp{stroke:var(--chalk)}
-.story{display:inline-flex;margin:0 max(5vw,20px) 100px;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:4px;gap:8px}
+.ms.on svg .bp{stroke:var(--glow)}
+.story{display:inline-flex;margin:0;font-weight:600;font-size:15.5px;color:#F3F1EA;text-decoration:none;border-bottom:1px solid var(--glow);padding-bottom:4px;gap:8px}
 
 /* Section 3: Contact */
 .contact{background:var(--paper);color:var(--ink);padding:68px 0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative}
@@ -440,15 +442,25 @@ if (PG.hasG) {
   const mm = gsap.matchMedia();
   mm.add("(min-width: 900px)", () => {
     const track = document.getElementById("track");
-    const dist = () => Math.max(0, track.scrollWidth - innerWidth + 140);
-    gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: {
-      trigger: "#pin", start: "top 16%", end: () => "+=" + (dist() + innerHeight * .75), pin: true, scrub: .6, anticipatePin: 1, invalidateOnRefresh: true,
-      onUpdate: self => {
-        document.getElementById("rail").style.transform = `scaleX(${self.progress})`;
-        const idx = self.progress >= 0.72 ? ms.length - 1 : Math.floor(self.progress * (ms.length - 0.35));
-        setOn(Math.min(ms.length - 1, idx));
+    const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+    const tlLeg = gsap.timeline({
+      scrollTrigger: {
+        trigger: "#legacy",
+        start: "top top",
+        end: () => "+=" + Math.max(1800, dist() + 1400),
+        pin: true,
+        scrub: .45,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: self => {
+          const p = self.progress;
+          document.getElementById("rail").style.transform = `scaleX(${p})`;
+          const idx = p < 0.25 ? 0 : p < 0.52 ? 1 : p < 0.78 ? 2 : 3;
+          setOn(idx);
+        }
       }
-    }});
+    });
+    tlLeg.to(track, { x: () => -dist(), ease: "none", duration: 1 });
   });
   mm.add("(max-width: 899px)", () => {
     ms.forEach((m, i) => gsap.from(m, { opacity: 0, y: 36, rotationX: 10, transformPerspective: 900, duration: .85, ease: "power3.out", scrollTrigger: { trigger: m, start: "top 85%", onEnter: () => setOn(i), onLeaveBack: () => setOn(i - 1) } }));
