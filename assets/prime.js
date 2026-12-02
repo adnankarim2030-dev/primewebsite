@@ -64,13 +64,7 @@
       <nav class="nav" aria-label="Main">
         <a href="index.html"${cur("home")}>Home</a>
         <a href="about.html"${cur("about")}>About</a>
-        <div class="dd${ddCur(["construction", "listings"])}">
-          <button type="button" aria-haspopup="true">Real Estate &amp; Construction ${ic.car}</button>
-          <div class="dd-menu">
-            <a href="construction.html"${cur("construction")}><b>Construction &amp; Projects</b><span>Design, grey structure and finishing</span></a>
-            <a href="property-listing.html"${cur("listings")}><b>All Listings</b><span>Verified homes, plots and commercial space</span></a>
-          </div>
-        </div>
+        <a href="construction.html"${cur("construction")}>Real Estate &amp; Construction</a>
         <a href="services.html"${cur("services")}>Services</a>
         <div class="dd${ddCur(["find", "list"])}">
           <button type="button" aria-haspopup="true">Find Properties ${ic.car}</button>
@@ -93,8 +87,6 @@
     header.insertAdjacentHTML("afterend", `<nav class="mnav" id="mnav" aria-label="Mobile">
       <a href="index.html">Home</a><a href="about.html">About</a>
       <a href="construction.html">Real Estate &amp; Construction</a>
-      <a class="sub" href="construction.html">Construction &amp; Projects</a>
-      <a class="sub" href="property-listing.html">All Listings</a>
       <a href="services.html">Services</a>
       <a href="find-property.html">Find Properties</a>
       <a class="sub" href="find-property.html">Find Dream Property</a>
@@ -131,7 +123,7 @@
           </div>
         </div>
         <div><h4>Quick links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="construction.html">Real Estate &amp; Construction</a></li><li><a href="services.html">Services</a></li></ul></div>
-        <div><h4>Properties</h4><ul><li><a href="find-property.html">Find Dream Property</a></li><li><a href="list-property.html">List Your Properties</a></li><li><a href="property-listing.html">All Listings</a></li><li><a href="contact-us.html">Contact Us</a></li></ul></div>
+        <div><h4>Properties</h4><ul><li><a href="find-property.html">Find Dream Property</a></li><li><a href="list-property.html">List Your Properties</a></li><li><a href="contact-us.html">Contact Us</a></li></ul></div>
         <div><h4>Contact</h4><ul>
           <li>${esc(CONTACT.address)}</li>
           <li><a href="tel:${CONTACT.phoneTel}">${esc(CONTACT.phoneDisplay)}</a></li>
@@ -366,6 +358,77 @@
 
   /* Logo fallback if image missing */
   document.querySelectorAll(".brand img").forEach(img => img.addEventListener("error", () => { img.replaceWith(Object.assign(document.createElement("b"), { textContent: "PRIME GROUP", style: "font-weight:800;font-size:20px;letter-spacing:-.02em" })); }));
+
+  /* ---------- Real-time Three.js + WebGL 3D Architectural Skyline ---------- */
+  if (!reduce && matchMedia("(min-width: 768px)").matches) {
+    const heroSec = document.querySelector(".hero, .phero, .fhero");
+    if (heroSec) {
+      const mount3D = () => {
+        if (!window.THREE || heroSec.querySelector(".pg-webgl")) return;
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.className = "pg-webgl";
+          canvas.setAttribute("aria-hidden", "true");
+          heroSec.prepend(canvas);
+          const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 120);
+          camera.position.set(0, 3.6, 15);
+          const group = new THREE.Group();
+          scene.add(group);
+          const edgeMat = new THREE.LineBasicMaterial({ color: 0x14243C, transparent: true, opacity: 0.14 });
+          const accentMat = new THREE.LineBasicMaterial({ color: 0xB8913F, transparent: true, opacity: 0.28 });
+          const specs = [
+            [-6.4, 3.6, -2.2, 1.5, 3.6, 1.5], [-4.2, 5.4, -3.5, 1.8, 5.4, 1.8], [-1.8, 2.8, -1.8, 1.4, 2.8, 1.4],
+            [1.4, 4.6, -2.8, 1.6, 4.6, 1.6], [4.0, 6.2, -3.2, 1.9, 6.2, 1.9], [6.5, 3.9, -2.0, 1.5, 3.9, 1.5],
+            [-5.2, 2.4, 0.6, 1.2, 2.4, 1.2], [5.4, 2.9, 0.4, 1.3, 2.9, 1.3]
+          ];
+          specs.forEach(([x, h, z, w, hh, d], i) => {
+            const edges = new THREE.EdgesGeometry(new THREE.BoxGeometry(w, hh, d));
+            const wire = new THREE.LineSegments(edges, i % 3 === 1 ? accentMat : edgeMat);
+            wire.position.set(x, h / 2 - 2.6, z);
+            group.add(wire);
+          });
+          const pCount = 90, pPos = new Float32Array(pCount * 3);
+          for (let i = 0; i < pCount; i++) {
+            pPos[i * 3] = (Math.random() - 0.5) * 18;
+            pPos[i * 3 + 1] = (Math.random() - 0.2) * 8;
+            pPos[i * 3 + 2] = (Math.random() - 0.5) * 8;
+          }
+          const pGeo = new THREE.BufferGeometry();
+          pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+          const pts = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0x41618C, size: 0.08, transparent: true, opacity: 0.32 }));
+          group.add(pts);
+          let mx = 0, my = 0;
+          addEventListener("mousemove", e => { mx = (e.clientX / innerWidth - 0.5) * 0.35; my = (e.clientY / innerHeight - 0.5) * 0.22; }, { passive: true });
+          const resize = () => {
+            const w = heroSec.clientWidth || innerWidth, h = heroSec.clientHeight || innerHeight;
+            camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false);
+          };
+          resize(); addEventListener("resize", resize, { passive: true });
+          let rafId = 0;
+          const tick = t => {
+            rafId = requestAnimationFrame(tick);
+            const sy = Math.min(window.scrollY / 900, 1);
+            group.rotation.y += (mx + t * 0.00006 - group.rotation.y) * 0.04;
+            group.rotation.x += (my + sy * 0.18 - group.rotation.x) * 0.04;
+            pts.rotation.y = -t * 0.00004;
+            renderer.render(scene, camera);
+          };
+          rafId = requestAnimationFrame(tick);
+          document.addEventListener("visibilitychange", () => { if (document.hidden) cancelAnimationFrame(rafId); else rafId = requestAnimationFrame(tick); });
+        } catch (e) {}
+      };
+      if (window.THREE) mount3D();
+      else {
+        const sc = document.createElement("script");
+        sc.src = "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js";
+        sc.async = true; sc.onload = mount3D;
+        document.head.appendChild(sc);
+      }
+    }
+  }
 
   window.PG = { CONTACT, esc, wa, ic, form, V, drawSVG, counters, hasG, get lenis() { return lenis; } };
 })();
