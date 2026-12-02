@@ -18,12 +18,13 @@
 .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px);align-items:stretch}
 .cgrid .ccard,.cgrid .form{height:100%;display:flex;flex-direction:column;justify-content:space-between}
 .cmap{margin-top:28px;width:100%;height:360px;aspect-ratio:auto}
-.chan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
-.chan a{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:18px;background:var(--cream);border:1px solid var(--rule);text-decoration:none;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
-.chan a:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(20,36,60,.45)}
-.chan b{color:var(--navy);font-size:16px}
-.chan span{font-size:14px;color:var(--ink-2);overflow-wrap:anywhere}
-.chan .ico{width:46px;height:46px}
+.chan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.chan a{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:18px;background:var(--navy);color:#F3F1EA;border:1px solid rgba(233,201,140,.24);text-decoration:none;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s}
+.chan a:hover{transform:translateY(-5px);box-shadow:0 28px 54px -26px rgba(20,36,60,.65);border-color:var(--glow)}
+.chan b{color:#F3F1EA;font-size:17.5px}
+.chan span{font-size:14.5px;color:var(--mist);overflow-wrap:anywhere}
+.chan small{margin-top:auto;padding-top:6px;font-size:12.5px;font-weight:700;color:var(--glow);letter-spacing:.03em}
+.chan .ico{width:46px;height:46px;background:rgba(243,241,234,.12);color:var(--glow)}
 @media (max-width:1080px){.cgrid{grid-template-columns:minmax(0,1fr)}.chan{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.chan{grid-template-columns:minmax(0,1fr);gap:10px}.chan a{display:grid;grid-template-columns:46px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:2px;padding:16px;align-items:center}.chan .ico{grid-row:1/3}}
 </style>
@@ -39,6 +40,12 @@
         <nav class="crumb rv" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Contact Us</span></nav>
         <h1><span class="line-mask"><span>Let's talk about</span></span><span class="line-mask"><span>your next property</span></span></h1>
         <p class="lead rv">Reach out for property details, valuations, listings or a construction consultation. Choose whichever way suits you best.</p>
+        <div class="trust-pills rv"><span><b>●</b> Avg. WhatsApp Reply: &lt; 15 mins</span><span><b>✓</b> DHA Phase 2 HQ</span></div>
+        <div class="adv-bar rv">
+          <a href="tel:+923008271187">Kashif <small>+92 300 8271187</small></a>
+          <a href="tel:+923332119066">Faraz <small>+92 333 2119066</small></a>
+          <a href="tel:+923332127800">Nadeem Anjum <small>+92 333 2127800</small></a>
+        </div>
       </div>
       <div class="hero-stage">
         <div class="hero-visual">
@@ -110,11 +117,11 @@
 {
   const C=PG.CONTACT;
   document.getElementById("chan").innerHTML=[
-    [PG.wa("Hello Prime Group, I'd like some information."),"wa","WhatsApp","Fastest reply",' target="_blank" rel="noopener"'],
-    ["tel:"+C.phoneTel,"call","Call",C.phoneDisplay,""],
-    ["mailto:"+C.email,"mail","Email",C.email,""],
-    [C.maps,"pin","Visit",C.address,' target="_blank" rel="noopener"']
-  ].map(([h,i,t,d,x])=>`<a class="rv" href="${PG.esc(h)}"${x}><div class="ico">${PG.ic[i]}</div><b>${t}</b><span>${PG.esc(d)}</span></a>`).join("");
+    [PG.wa("Hello Prime Group, I'd like some information."),"wa","WhatsApp","Fastest reply — direct advisor desk","Chat Now →",' target="_blank" rel="noopener"'],
+    ["tel:"+C.phoneTel,"call","Call UAN",C.phoneDisplay,"Call Office →",""],
+    ["mailto:"+C.email,"mail","Email",C.email,"Send Email →",""],
+    [C.maps,"pin","Visit Office",C.address,"Open in Maps →",' target="_blank" rel="noopener"']
+  ].map(([h,i,t,d,cta,x])=>`<a class="rv" href="${PG.esc(h)}"${x}><div class="ico">${PG.ic[i]}</div><b>${t}</b><span>${PG.esc(d)}</span><small>${cta}</small></a>`).join("");
   document.getElementById("mapLink").href=C.maps;
   if(PG.hasG)gsap.to("#chan .rv",{opacity:1,y:0,duration:.9,stagger:.08,delay:.6,ease:"power3.out"});
   PG.form(document.getElementById("cf"),{n:PG.V.req,p:PG.V.phone,e:PG.V.email,pu:PG.V.sel,m:PG.V.msg},

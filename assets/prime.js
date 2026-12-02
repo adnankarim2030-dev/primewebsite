@@ -69,8 +69,8 @@
         <div class="dd${ddCur(["find", "list"])}">
           <button type="button" aria-haspopup="true">Properties ${ic.car}</button>
           <div class="dd-menu">
-            <a href="find-property.html"${cur("find")}><b>Find Dream Property</b><span>Search by area, budget and size</span></a>
-            <a href="list-property.html"${cur("list")}><b>List Your Properties</b><span>Sell or rent out through Prime Group</span></a>
+            <a href="find-property.html"${cur("find")}><b>Buy / Rent</b><span>Search verified homes, plots and commercial spaces</span></a>
+            <a href="list-property.html"${cur("list")}><b>Sell / List</b><span>List your property with Prime Group</span></a>
           </div>
         </div>
         <a href="contact-us.html"${cur("contact")}>Contact Us</a>
@@ -89,8 +89,8 @@
       <a href="construction.html">Real Estate &amp; Construction</a>
       <a href="services.html">Services</a>
       <a href="find-property.html">Properties</a>
-      <a class="sub" href="find-property.html">Find Dream Property</a>
-      <a class="sub" href="list-property.html">List Your Properties</a>
+      <a class="sub" href="find-property.html">Buy / Rent</a>
+      <a class="sub" href="list-property.html">Sell / List</a>
       <a href="contact-us.html">Contact Us</a>
       <a class="sub" href="dashboard.html">Admin Dashboard</a>
       <div class="mfoot">
@@ -356,6 +356,14 @@
   }
   counters();
 
+  /* Running Karachi Architectural Ticker Strip after Hero */
+  const heroForTicker = document.querySelector("main > .hero, main > .phero, main > .fhero");
+  if (heroForTicker && !document.querySelector(".pg-ticker")) {
+    const items = ["DHA Phase 6", "Bukhari Commercial", "DHA Phase 8", "Al-Murtaza Commercial", "Sahil Commercial", "Clifton Sea-View", "Bahria Town Karachi", "PECHS", "Title-Verified Since 1986", "120+ Turnkey Projects"];
+    const row = items.map(t => `<span><i></i>${t}</span>`).join("");
+    heroForTicker.insertAdjacentHTML("afterend", `<div class="pg-ticker" aria-hidden="true"><div class="pg-ticker-track">${row}${row}</div></div>`);
+  }
+
   /* Logo fallback if image missing */
   document.querySelectorAll(".brand img").forEach(img => img.addEventListener("error", () => { img.replaceWith(Object.assign(document.createElement("b"), { textContent: "PRIME GROUP", style: "font-weight:800;font-size:20px;letter-spacing:-.02em" })); }));
 
@@ -377,8 +385,8 @@
           camera.position.set(0, 3.6, 15);
           const group = new THREE.Group();
           scene.add(group);
-          const edgeMat = new THREE.LineBasicMaterial({ color: 0x14243C, transparent: true, opacity: 0.14 });
-          const accentMat = new THREE.LineBasicMaterial({ color: 0xB8913F, transparent: true, opacity: 0.28 });
+          const edgeMat = new THREE.LineBasicMaterial({ color: 0x14243C, transparent: true, opacity: 0.22 });
+          const accentMat = new THREE.LineBasicMaterial({ color: 0xB8913F, transparent: true, opacity: 0.36 });
           const specs = [
             [-6.4, 3.6, -2.2, 1.5, 3.6, 1.5], [-4.2, 5.4, -3.5, 1.8, 5.4, 1.8], [-1.8, 2.8, -1.8, 1.4, 2.8, 1.4],
             [1.4, 4.6, -2.8, 1.6, 4.6, 1.6], [4.0, 6.2, -3.2, 1.9, 6.2, 1.9], [6.5, 3.9, -2.0, 1.5, 3.9, 1.5],

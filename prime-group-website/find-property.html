@@ -52,6 +52,7 @@
         <p class="kicker rv">Smart property search</p>
         <h1><span class="line-mask"><span>Find your</span></span><span class="line-mask"><span>dream property</span></span></h1>
         <p class="lead rv">Filter verified Karachi homes, apartments, plots and commercial spaces by location, budget and size.</p>
+        <div class="trust-pills rv"><span><b>✓</b> 18 Verified Listings</span><span><b>✓</b> DHA Phase 6 &amp; 8 Specialists</span><span><b>✓</b> Direct Advisors</span></div>
       </div>
       <div class="hero-stage">
         <div class="hero-visual">
@@ -75,6 +76,14 @@
       <label><span>Bedrooms</span><select id="fr"><option value="">Any</option><option value="3">3+ beds</option><option value="4">4+ beds</option><option value="5">5+ beds</option><option value="6">6+ beds</option></select></label>
       <button class="btn btn-p" type="submit">Find properties <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
     </form>
+    <div class="qchips rv" id="qchips" aria-label="Quick filters">
+      <button type="button" data-fh="DHA" data-fc="">DHA Karachi</button>
+      <button type="button" data-fh="Clifton" data-fc="">Clifton Sea-View</button>
+      <button type="button" data-fh="" data-fc="commercial">Commercial Spaces</button>
+      <button type="button" data-fh="" data-fc="plots">Investment Plots</button>
+      <button type="button" data-fh="" data-fc="houses">Bungalows &amp; Villas</button>
+      <button type="button" data-fh="" data-fc="apartments">Luxury Apartments</button>
+    </div>
   </div>
 </section>
 
@@ -195,6 +204,7 @@
   const A=[["DHA","Bungalows, villas and prime plots"],["Clifton","Sea-view apartments and offices"],["Bahria Town","Gated villas for families"],["PECHS","Central apartments"]];
   $("areas").innerHTML=A.map(([h,d])=>{const n=D.filter(p=>p.hood===h).length;return `<a class="area rv" href="#results" data-h="${h}"><em>${n} listed</em><b>${h}</b><span>${d}</span></a>`}).join("");
   $("areas").addEventListener("click",e=>{const a=e.target.closest(".area");if(!a)return;e.preventDefault();$("fh").value=a.dataset.h;run(true)});
+  $("qchips")&&$("qchips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("fh").value=b.dataset.fh||"";$("fc").value=b.dataset.fc||"";$("qchips").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));run(true)});
   run(false);
   if(PG.hasG){gsap.to(".fhero .rv",{opacity:1,y:0,duration:.9,stagger:.08,ease:"power3.out"});gsap.set("#areas .rv",{opacity:0,y:28});ScrollTrigger.batch("#areas .rv",{start:"top 88%",once:true,onEnter:e=>gsap.to(e,{opacity:1,y:0,duration:.9,stagger:.08})});}
   PG.form($("bf"),{bc:PG.V.sel,ba:PG.V.req,bb:PG.V.req,bn:PG.V.req,bph:PG.V.phone},

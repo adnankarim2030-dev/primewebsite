@@ -8,7 +8,7 @@
   --ink:#1B233B; --ink-2:#4F5A6E; --blue:#41618C; --rule:rgba(20,36,60,.22);
   --ok:#2F7D5B; --err:#B4413A;
   --sans:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --wrap:100%; --ease:cubic-bezier(.2,.7,.1,1);
+  --wrap:1500px; --ease:cubic-bezier(.2,.7,.1,1);
   color-scheme:light;
 }
 *{box-sizing:border-box;min-width:0}
@@ -122,7 +122,7 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg
 .hero-cap{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(20,36,60,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(243,241,234,.2);color:#F3F1EA;font-size:13px;font-weight:600}
 .hero-cap span{color:var(--glow);font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 /* Shared Home-style hero showcase (main photo + floating inset + frosted badge) */
-.hero-stage{position:relative;aspect-ratio:16/11;max-width:600px;width:100%;margin-left:auto}
+.hero-stage{position:relative;aspect-ratio:16/10.5;max-width:720px;width:100%;margin-left:auto}
 .hero-stage .hero-visual{position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;border:1px solid rgba(20,36,60,.22);background:var(--navy);box-shadow:0 36px 70px -40px rgba(20,36,60,.55)}
 .hero-stage .hero-visual img{width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
 .hero-stage .hero-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,36,60,.06) 0%,rgba(20,36,60,.62) 100%);pointer-events:none}
@@ -153,15 +153,47 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg
 .pstats b{display:block;font-weight:800;font-size:clamp(28px,2.8vw,40px);letter-spacing:-.03em;line-height:1.1;color:var(--navy);font-variant-numeric:tabular-nums}
 .pstats span{font-size:14px;color:var(--ink-2);font-weight:500}
 
-/* Bands — Full viewport height on desktop for every section */
+/* Bands — Full viewport height on main showcase sections, balanced padding on compact bands */
 main>section{position:relative}
 @media (min-width:900px){
-  main>section,.phero,.fhero,.band{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+  .hero,.phero,.fhero,.legacy,.contact{min-height:92svh;display:flex;flex-direction:column;justify-content:center}
   main>section>.wrap{width:100%}
 }
-.pg-webgl{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.85}
+.pg-webgl{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.95}
 .pg-webgl~*{position:relative;z-index:1}
-.band{padding:clamp(72px,8vw,110px) 0;background:var(--cream)}
+.band{padding:clamp(56px,6.5vw,94px) 0;background:var(--cream)}
+/* Running Architectural Ticker Strip */
+.pg-ticker{background:var(--navy);color:#F3F1EA;overflow:hidden;border-top:1px solid rgba(233,201,140,.22);border-bottom:1px solid rgba(233,201,140,.22);padding:13px 0;position:relative;z-index:2}
+.pg-ticker-track{display:flex;gap:34px;width:max-content;animation:pgTicker 34s linear infinite;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.pg-ticker-track span{display:inline-flex;align-items:center;gap:14px}
+.pg-ticker-track i{width:6px;height:6px;border-radius:50%;background:var(--glow);display:inline-block}
+@keyframes pgTicker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+/* Hero Trust Pills & Direct Advisor Chips */
+.trust-pills{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+.trust-pills span{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:rgba(20,36,60,.08);border:1px solid rgba(20,36,60,.2);color:var(--navy);font-size:13px;font-weight:700}
+.trust-pills span b{color:#2F7D5B}
+.adv-bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.adv-bar a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:var(--navy);color:#F3F1EA;text-decoration:none;font-size:13.5px;font-weight:600;border:1px solid rgba(233,201,140,.25);transition:transform .25s var(--ease),background .25s}
+.adv-bar a:hover{background:var(--navy-2);transform:translateY(-2px)}
+.adv-bar a small{color:var(--glow);font-weight:700}
+/* Dark Blue Contrast Division Cards & Project Gallery */
+.div-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,26px)}
+.div-card{background:var(--navy);color:#F3F1EA;border-radius:20px;padding:clamp(24px,2.6vw,34px);border:1px solid rgba(233,201,140,.22);display:flex;flex-direction:column;gap:10px;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.div-card:hover{transform:translateY(-5px);box-shadow:0 30px 60px -30px rgba(20,36,60,.65)}
+.div-card .yr-tag{display:inline-flex;align-self:flex-start;padding:5px 12px;border-radius:999px;background:rgba(233,201,140,.16);color:var(--glow);font-size:12.5px;font-weight:700;letter-spacing:.05em}
+.div-card h3{color:#F3F1EA;margin:4px 0 2px}
+.div-card p{color:var(--mist);margin:0;font-size:15.5px;line-height:1.6}
+.proj-gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.proj-item{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/11;background:var(--navy);border:1px solid var(--rule)}
+.proj-item img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.proj-item:hover img{transform:scale(1.07)}
+.proj-item figcaption{position:absolute;inset:auto 0 0;padding:16px 18px;background:linear-gradient(180deg,transparent,rgba(20,36,60,.92));color:#F3F1EA}
+.proj-item b{display:block;font-size:16px}
+.proj-item span{font-size:13px;color:var(--glow);font-weight:600}
+.qchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.qchips button{border:1px solid rgba(20,36,60,.24);background:rgba(20,36,60,.06);color:var(--navy);border-radius:999px;padding:7px 14px;font:600 13.5px var(--sans);cursor:pointer;transition:.2s}
+.qchips button:hover,.qchips button.on{background:var(--navy);color:#F3F1EA;border-color:var(--navy)}
+@media (max-width:960px){.div-grid,.proj-gal{grid-template-columns:minmax(0,1fr)}}
 .band.white{background:var(--cream);border-top:1px solid var(--rule)}
 .band.alt{background:var(--cream-2)}
 .band.navy{background:var(--navy);color:var(--chalk)}

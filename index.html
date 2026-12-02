@@ -32,7 +32,7 @@ LAYOUT: hero sheet (text left, drawing right), a pinned horizontal legacy run, a
   --chalk:#F4F6F9; --mist:#C9D3E0; --glow:#F2D9A6;
   --paper:#F3F1EA; --cream:#F3F1EA; --ink:#1B233B; --ink-2:#4F5A6E; --blue:#41618C;
   --serif:"Montserrat",system-ui,sans-serif; --sans:"Montserrat",system-ui,-apple-system,Segoe UI,sans-serif;
-  --wrap:100%; --ease:cubic-bezier(.2,.7,.1,1);
+  --wrap:1500px; --ease:cubic-bezier(.2,.7,.1,1);
   color-scheme:light;
 }
 *{box-sizing:border-box;min-width:0}
@@ -116,7 +116,7 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg
 .pillars{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;font-size:16px;font-weight:600}
 .pillars a{text-decoration:none;color:var(--ink-2);border-bottom:1px solid rgba(20,36,60,.25);padding-bottom:3px;transition:color .25s,border-color .25s}
 .pillars a:hover{color:var(--navy);border-color:var(--navy)}
-.draw-wrap{position:relative;aspect-ratio:16/11;max-width:600px;width:100%;margin-left:auto}
+.draw-wrap{position:relative;aspect-ratio:16/10.5;max-width:720px;width:100%;margin-left:auto}
 .hero-visual{position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;border:1px solid rgba(20,36,60,.2);background:var(--navy);box-shadow:0 36px 70px -40px rgba(20,36,60,.55)}
 .hero-visual img{width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
 .hero-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,36,60,.06) 0%,rgba(20,36,60,.62) 100%);pointer-events:none}
@@ -299,6 +299,7 @@ form.inq .btn-p:hover{background:var(--navy-2)}
       <p class="kicker rv">What is Prime Group</p>
       <h1 id="h1"><span class="line-mask"><span>Karachi’s trusted</span></span><span class="line-mask"><span>real estate &amp;</span></span><span class="line-mask"><span>construction partner</span></span></h1>
       <p class="lead rv">Since 1986 we have helped Karachi buy, sell and build with confidence. One firm for verified property, turnkey construction and honest advice, from the first viewing to the day you get the keys.</p>
+      <div class="trust-pills rv"><span><b>✓</b> 100% Title-Verified</span><span><b>✓</b> Direct DHA Advisors</span><span><b>✓</b> Est. 1986 · Karachi</span></div>
       <div class="ctas rv">
         <a class="btn btn-p mag" href="find-property.html">Find dream property <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
         <a class="btn btn-o mag" href="list-property.html">List your property</a>
