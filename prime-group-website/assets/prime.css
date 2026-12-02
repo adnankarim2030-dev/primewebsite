@@ -154,16 +154,16 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg
 .pstats b{display:block;font-weight:800;font-size:clamp(28px,2.8vw,40px);letter-spacing:-.03em;line-height:1.1;color:var(--navy);font-variant-numeric:tabular-nums}
 .pstats span{font-size:14px;color:var(--ink-2);font-weight:500}
 
-/* Bands — Full width & full viewport height on desktop, auto-responsive on mobile */
+/* Bands — Full viewport height on Hero, Legacy & Contact; rich tight rhythm on content bands (zero empty sky) */
 main>section{position:relative}
 main>section>.wrap{width:100%}
 @media (min-width:900px){
   .hero,.phero,.fhero{min-height:calc(100svh - 46px);display:flex;flex-direction:column;justify-content:center}
-  main>section.band,main>section.legacy,main>section.contact{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+  main>section.legacy,main>section.contact{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
 }
 .pg-webgl{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.95}
 .pg-webgl~*{position:relative;z-index:1}
-.band{padding:clamp(48px,5.5vw,80px) 0;background:var(--cream)}
+.band{padding:clamp(54px,5.8vw,86px) 0;background:var(--cream)}
 /* Running Architectural Ticker Strip */
 .pg-ticker{background:var(--navy);color:#F3F1EA;overflow:hidden;border-top:1px solid rgba(233,201,140,.22);border-bottom:1px solid rgba(233,201,140,.22);padding:13px 0;position:relative;z-index:2}
 .pg-ticker-track{display:flex;gap:34px;width:max-content;animation:pgTicker 34s linear infinite;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
@@ -210,7 +210,7 @@ main>section>.wrap{width:100%}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.4vw,32px)}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,28px)}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.8vw,24px)}
-.card{background:var(--cream);border:1px solid var(--rule);border-radius:20px;padding:clamp(24px,2.6vw,36px);transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s}
+.card{background:var(--cream-2);border:1px solid var(--rule);border-top:3px solid var(--navy);border-radius:20px;padding:clamp(24px,2.6vw,34px);transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s}
 .card:hover{transform:translateY(-4px);box-shadow:0 30px 60px -36px rgba(20,36,60,.45);border-color:rgba(20,36,60,.2)}
 .card h3{margin:18px 0 10px}
 .card p{color:var(--ink-2);margin:0;font-size:16.5px;line-height:1.65}
@@ -234,15 +234,26 @@ main>section>.wrap{width:100%}
 .panel svg{position:absolute;inset:8%;width:84%;height:84%}
 .panel .tag{position:absolute;left:20px;bottom:18px;font-size:12.5px;font-weight:600;color:var(--blue);background:rgba(243,241,234,.9);padding:6px 12px;border-radius:999px}
 
-/* Steps (true sequences) */
-.steps{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;counter-reset:s;position:relative}
-.step{padding:0 22px 0 0;position:relative}
-.step .num{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--navy);display:grid;place-items:center;font-weight:700;font-size:15px;background:var(--cream);position:relative;z-index:1;color:var(--navy)}
-.steps::before{content:"";position:absolute;top:23px;left:23px;right:23px;height:1px;background:var(--rule)}
-.steps .bar{position:absolute;top:23px;left:23px;height:1px;background:var(--navy);width:0}
-.step h3{margin:22px 0 8px;font-size:18px}
-.step p{color:var(--ink-2);font-size:15px;margin:0}
-.band.white .step .num{background:var(--cream)}
+/* Steps (bold Dark Blue architectural containers) */
+.steps{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:16px;counter-reset:s;position:relative}
+.step{padding:26px 22px;position:relative;background:var(--navy);color:#F3F1EA;border-radius:18px;border:1px solid rgba(233,201,140,.22);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.step:hover{transform:translateY(-4px);box-shadow:0 24px 48px -26px rgba(20,36,60,.6)}
+.step .num{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--glow);display:grid;place-items:center;font-weight:800;font-size:15px;background:rgba(233,201,140,.14);position:relative;z-index:1;color:var(--glow)}
+.steps::before,.steps .bar{display:none}
+.step h3{margin:18px 0 8px;font-size:19px;color:#F3F1EA}
+.step p{color:var(--mist);font-size:15.5px;margin:0;line-height:1.6}
+.band.white .step .num{background:rgba(233,201,140,.14)}
+/* Rich Neighbourhood Photo Cards */
+.hood-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.hood-card{position:relative;border-radius:20px;overflow:hidden;min-height:270px;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;text-decoration:none;background-color:var(--navy);background-size:cover;background-position:center;border:1px solid rgba(20,36,60,.25);isolation:isolate;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.hood-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,36,60,.15) 0%,rgba(20,36,60,.88) 100%);transition:opacity .4s}
+.hood-card:hover{transform:translateY(-5px);box-shadow:0 30px 58px -28px rgba(20,36,60,.65)}
+.hood-card em{position:absolute;top:18px;right:18px;font-style:normal;font-size:12.5px;font-weight:700;background:rgba(20,36,60,.86);color:var(--glow);border:1px solid rgba(233,201,140,.3);padding:5px 12px;border-radius:999px}
+.hood-card b{font-size:23px;color:#F3F1EA;letter-spacing:-.02em;margin-bottom:4px}
+.hood-card span{color:var(--mist);font-size:14.5px;line-height:1.5}
+.hood-card small{margin-top:12px;font-size:13px;font-weight:700;color:var(--glow)}
+@media (max-width:1080px){.hood-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.hood-grid{grid-template-columns:minmax(0,1fr)}.hood-card{min-height:200px}}
 .band.navy .step .num{background:var(--navy);border-color:var(--line);color:#fff}
 .band.navy .steps::before{background:rgba(127,166,214,.3)}
 .band.navy .steps .bar{background:var(--cream)}

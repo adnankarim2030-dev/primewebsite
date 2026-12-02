@@ -124,7 +124,7 @@
       <div><p class="kicker rv">Popular areas</p><h2 class="rv">Start with a neighbourhood</h2></div>
       <p class="lead rv">The parts of Karachi our clients ask about most. Tap one to see what is available.</p>
     </div>
-    <div class="areas2" id="areas"></div>
+    <div class="hood-grid" id="areas"></div>
   </div>
 </section>
 
@@ -196,8 +196,8 @@
   $("finder").addEventListener("submit",e=>{e.preventDefault();onlyFeatured=false;run(true)});
   $("finder").addEventListener("change",()=>{onlyFeatured=false;run(false)});
   $("active").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;onlyFeatured=false;(b.dataset.k==="*"?["fp","fh","fc","fb","fr"]:[b.dataset.k]).forEach(k=>$(k).value="");run(false)});
-  const A=[["DHA","Bungalows, villas and prime plots"],["Clifton","Sea-view apartments and offices"],["Bahria Town","Gated villas for families"],["PECHS","Central apartments"]];
-  $("areas").innerHTML=A.map(([h,d])=>{const n=D.filter(p=>p.hood===h).length;return `<a class="area rv" href="#results" data-h="${h}"><em>${n} listed</em><b>${h}</b><span>${d}</span></a>`}).join("");
+  const A=[["DHA","Bungalows, villas and prime commercial plots","karachi_dha6_mansion.jpg"],["Clifton","Sea-view apartments, penthouses and offices","karachi_clifton_penthouse.jpg"],["Bahria Town","Gated contemporary villas for families","karachi_bahria_villa.jpg"],["PECHS","Central sky residences and apartments","karachi_pechs_tower.jpg"]];
+  $("areas").innerHTML=A.map(([h,d,img])=>{const n=D.filter(p=>p.hood===h).length;return `<a class="hood-card area rv" href="#results" data-h="${h}" style="background-image:url('${img}')"><em>${n} listed</em><b>${h}</b><span>${d}</span><small>View listings →</small></a>`}).join("");
   $("areas").addEventListener("click",e=>{const a=e.target.closest(".area");if(!a)return;e.preventDefault();onlyFeatured=false;$("fh").value=a.dataset.h;run(true)});
   $("qchips")&&$("qchips").addEventListener("click",e=>{
     const b=e.target.closest("button");if(!b)return;
