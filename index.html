@@ -37,13 +37,13 @@ LAYOUT: hero sheet (text left, drawing right), a pinned horizontal legacy run, a
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
-body{margin:0;font:18px/1.75 var(--sans);color:var(--ink);background:var(--cream);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;font:clamp(18px,1.15vw,20px)/1.75 var(--sans);color:var(--ink);background:var(--cream);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--line);outline-offset:3px;border-radius:4px}
 .wrap{max-width:var(--wrap);width:100%;margin:0 auto;padding:0 clamp(18px,3vw,48px)}
 h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.12;letter-spacing:-.025em;margin:0;text-wrap:balance}
-.kicker{font-size:15.5px;font-weight:700;color:var(--blue);margin:0 0 20px;display:flex;align-items:center;gap:12px}
+.kicker{font-size:16.5px;font-weight:700;color:var(--blue);margin:0 0 20px;display:flex;align-items:center;gap:12px}
 .kicker::before{content:"";width:28px;height:1px;background:currentColor}
 
 /* Blueprint ground */
@@ -106,13 +106,13 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg
 .hero{min-height:calc(100svh - 46px);display:flex;align-items:center;padding:104px 0 48px;overflow:hidden;position:relative;background:var(--navy) url('karachi_dha6_mansion.jpg') center/cover no-repeat;color:#F3F1EA;isolation:isolate}
 .hero::before{display:none}
 .hero-bg-vid{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.hero-bg-vid iframe{position:absolute;top:50%;left:50%;width:max(100%,177.78vh);height:max(100%,56.25vw);transform:translate(-50%,-50%) scale(1.12);border:0;pointer-events:none}
-.hero-bg-vid::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(20,36,60,.88) 0%,rgba(20,36,60,.72) 52%,rgba(20,36,60,.42) 100%)}
+.hero-bg-vid iframe{position:absolute;top:50%;left:50%;width:max(100vw,178vh);height:max(100vh,56.5vw);transform:translate(-50%,-50%) scale(1.16);border:0;pointer-events:none}
+.hero-bg-vid::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(20,36,60,.86) 0%,rgba(20,36,60,.66) 52%,rgba(20,36,60,.36) 100%)}
 .hero .wrap{position:relative;z-index:2}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,3.5vw,56px);align-items:end}
 .hero .kicker{color:var(--glow)}
-.hero h1{font-size:clamp(38px,4.4vw,62px);color:#F3F1EA;line-height:1.06;text-shadow:0 8px 30px rgba(0,0,0,.35)}
-.hero .lead{font-size:clamp(18px,1.35vw,21px);color:var(--mist);max-width:56ch;margin:20px 0 26px;line-height:1.68}
+.hero h1{font-size:clamp(42px,4.8vw,68px);color:#F3F1EA;line-height:1.06;text-shadow:0 8px 30px rgba(0,0,0,.35)}
+.hero .lead{font-size:clamp(19px,1.45vw,23px);color:var(--mist);max-width:56ch;margin:20px 0 26px;line-height:1.68}
 .hero .trust-pills span{background:rgba(243,241,234,.12);border-color:rgba(243,241,234,.28);color:#F3F1EA;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .hero .trust-pills span b{color:var(--glow)}
 .hero .btn-p{background:#F3F1EA;color:var(--navy)}
@@ -294,7 +294,7 @@ form.inq .btn-p:hover{background:var(--navy-2)}
 <!-- SECTION 1 — WHAT IS PRIME GROUP -->
 <section class="sheet hero" id="what">
   <div class="hero-bg-vid" aria-hidden="true">
-    <iframe src="https://www.youtube.com/embed/mHOq6pZRzQc?autoplay=1&mute=1&loop=1&playlist=mHOq6pZRzQc&controls=0&rel=0&modestbranding=1&playsinline=1&showinfo=0" title="Karachi 4K Aerial Drone View" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <iframe src="https://www.youtube.com/embed/oBLcSa_pGBA?autoplay=1&mute=1&loop=1&playlist=oBLcSa_pGBA&controls=0&rel=0&modestbranding=1&playsinline=1&showinfo=0" title="Clifton &amp; Sea View Karachi 16:9 Aerial Drone View" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
   <div class="wrap hero-grid">
     <div>
