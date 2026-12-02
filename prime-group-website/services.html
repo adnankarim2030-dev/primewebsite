@@ -15,29 +15,16 @@
 <link rel="stylesheet" href="assets/prime.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-.offer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(127,166,214,.2);border:1px solid rgba(127,166,214,.2);border-radius:22px;overflow:hidden}
-.offer article{background:var(--navy);padding:32px 26px;transition:background .35s}
-.offer article:hover{background:var(--navy-2)}
-.offer h3{font-size:18px;margin:18px 0 8px}
-.offer p{color:var(--mist);font-size:15px;margin:0}
-.offer .cta-cell{background:var(--chalk);display:flex;flex-direction:column;justify-content:space-between}
-.offer .cta-cell h3{color:var(--navy)}
-.offer .cta-cell p{color:var(--ink-2)}
-.offer .cta-cell:hover{background:var(--cream)}
-.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.why>div{display:flex;gap:16px;padding:24px;border-radius:18px;background:var(--cream-2);border:1px solid var(--rule);border-top:3px solid var(--navy);transition:transform .35s var(--ease)}
-.why>div:hover{transform:translateY(-4px)}
-.why .ico{flex:none;width:46px;height:46px}
-.why h3{font-size:17px;margin:2px 0 6px}
-.why p{margin:0;color:var(--ink-2);font-size:15px}
-.calc-teaser{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center;background:var(--cream);border:1px solid var(--rule);border-radius:28px;padding:clamp(28px,4vw,60px)}
-.mini{display:grid;gap:12px}
-.mini div{display:flex;justify-content:space-between;gap:16px;padding:16px 20px;border-radius:14px;background:var(--cream);font-size:15px}
-.mini b{color:var(--navy);white-space:nowrap}
-.mini .big{background:var(--navy);color:var(--mist)}
-.mini .big b{color:#fff;font-size:22px}
-@media (max-width:1080px){.offer{grid-template-columns:repeat(2,minmax(0,1fr))}.why{grid-template-columns:repeat(2,minmax(0,1fr))}.calc-teaser{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.offer,.why{grid-template-columns:minmax(0,1fr)}}
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,26px)}
+.band.navy .svc-grid .card{background:rgba(243,241,234,.05);border:1px solid rgba(233,201,140,.22);border-top:3px solid var(--glow)}
+.band.navy .svc-grid .card h3{color:#F3F1EA}
+.band.navy .svc-grid .card p{color:var(--mist)}
+.band.navy .svc-grid .ico{background:rgba(233,201,140,.14);color:var(--glow)}
+.band.navy .svc-grid .cta-card{background:var(--cream);border-top:3px solid var(--glow);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.band.navy .svc-grid .cta-card h3{color:var(--navy)}
+.band.navy .svc-grid .cta-card p{color:var(--ink-2)}
+@media (max-width:1080px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.svc-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body data-page="services">
@@ -72,42 +59,10 @@
 <section class="band white" id="core">
   <div class="wrap">
     <div class="head">
-      <div><p class="kicker rv">Core services</p><h2 class="rv">Three disciplines, one accountable team</h2></div>
-      <p class="lead rv">Each service works on its own, and together they cover the whole life of a property.</p>
+      <div><p class="kicker rv">Core services</p><h2 class="rv">Every great property decision begins with the right advice.</h2></div>
+      <p class="lead rv">Get expert guidance tailored to your needs, goals, and aspirations.</p>
     </div>
-
-    <div class="split">
-      <div>
-        <p class="kicker rv">Real estate brokerage</p>
-        <h2 class="rv" style="font-size:clamp(26px,2.8vw,38px)">Verified homes, plots and commercial space</h2>
-        <p class="lead rv" style="margin-top:16px">We list and match residential and commercial property across Karachi, including DHA, Clifton, Bahria Town and PECHS. Every listing is title-checked before you see it.</p>
-        <ul class="ticks rv"><li>Buying and selling of houses, apartments, plots and offices</li><li>Rentals for families and businesses</li><li>Photos, video tours and direct seller contact</li><li>Negotiation and transfer support until possession</li></ul>
-        <p class="rv" style="margin-top:26px"><a class="tlink" href="find-property.html">See current listings <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></p>
-      </div>
-      <div class="panel photo rv"><img src="karachi_clifton_apt.jpg" alt="Verified Clifton and DHA residences" loading="lazy"><span class="tag">Residential &amp; commercial</span></div>
-    </div>
-
-    <div class="split flip">
-      <div>
-        <p class="kicker rv">Turnkey construction</p>
-        <h2 class="rv" style="font-size:clamp(26px,2.8vw,38px)">From first sketch to final handover</h2>
-        <p class="lead rv" style="margin-top:16px">Our construction wing designs and builds homes and commercial buildings with in-house architects, licensed engineers and milestone reporting, so you always know where your project stands.</p>
-        <ul class="ticks rv"><li>Architectural, structural and interior design</li><li>Grey structure and luxury finishing</li><li>One project manager from groundbreaking to handover</li><li>Quality checks at every milestone</li></ul>
-        <p class="rv" style="margin-top:26px"><a class="tlink" href="construction.html">How we build <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></p>
-      </div>
-      <div class="panel photo rv"><img src="karachi_highrise_build.jpg" alt="Turnkey high-rise and villa construction in Karachi" loading="lazy"><span class="tag">Grey structure to finishing</span></div>
-    </div>
-
-    <div class="split">
-      <div>
-        <p class="kicker rv">Smart advisory</p>
-        <h2 class="rv" style="font-size:clamp(26px,2.8vw,38px)">Clear titles, fair values, sound decisions</h2>
-        <p class="lead rv" style="margin-top:16px">Before you sign, we check the paperwork and the price. Our advisory team verifies titles and allotments, values the property against the market and supports you through documentation and financing.</p>
-        <ul class="ticks rv"><li>Title and allotment verification</li><li>Market valuation for buyers, sellers and investors</li><li>Documentation and transfer support</li><li>Home finance guidance and pre-approval help</li></ul>
-        <p class="rv" style="margin-top:26px"><a class="tlink" href="contact-us.html">Talk to an advisor <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></p>
-      </div>
-      <div class="panel photo rv"><img src="karachi_architectural_design.jpg" alt="Architectural advisory and verified title documentation" loading="lazy"><span class="tag">Verified before you sign</span></div>
-    </div>
+    <div class="svc-grid" id="core-grid"></div>
   </div>
 </section>
 
@@ -117,31 +72,7 @@
       <div><p class="kicker rv">What we offer</p><h2 class="rv">Everything around your property, handled</h2></div>
       <p class="lead rv">Beyond buying, selling and building, we take care of the services that usually fall between the cracks.</p>
     </div>
-    <div class="offer rv" id="offer"></div>
-  </div>
-</section>
-
-<section class="band white">
-  <div class="wrap">
-    <div class="head">
-      <div><p class="kicker rv">How we work</p><h2 class="rv">A clear path, step by step</h2></div>
-      <p class="lead rv">Every engagement follows the same four stages, so nothing is left to chance.</p>
-    </div>
-    <div class="steps rv" style="--n:4">
-      <div class="step"><div class="num">1</div><h3>Free consultation</h3><p>We listen to your goals, budget and timeline, with no obligation.</p></div>
-      <div class="step"><div class="num">2</div><h3>Verified options</h3><p>We shortlist title-checked properties or prepare a design and build plan.</p></div>
-      <div class="step"><div class="num">3</div><h3>Deal or build</h3><p>We negotiate, document and manage the work, reporting at each milestone.</p></div>
-      <div class="step"><div class="num">4</div><h3>Handover</h3><p>Transfer, possession or keys. We stay available after the move.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <div class="head">
-      <div><p class="kicker rv">Why choose us</p><h2 class="rv">Why clients stay with Prime Group</h2></div>
-    </div>
-    <div class="why" id="why"></div>
+    <div class="svc-grid" id="offer"></div>
   </div>
 </section>
 
@@ -174,23 +105,33 @@
 <script src="assets/prime.js"></script>
 <script>
 {
-  const O=[["home","Property listings","Verified homes, plots and commercial space for sale and rent."],
-  ["users","Expert consultation","Advice from people who have worked Karachi's market for decades."],
-  ["key","Property management","Buying, selling and renting handled on your behalf."],
-  ["truck","Relocation assistance","Help settling in when you move within Pakistan."],
-  ["spark","Smart solutions","Strategies tailored to buyers, sellers and investors."],
-  ["doc","Documentation","Title checks, transfers and the paperwork in between."],
-  ["chart","Financing guidance","Instalment planning and bank-ready verified titles."]];
-  document.getElementById("offer").innerHTML=O.map(([i,t,d])=>`<article><div class="ico">${PG.ic[i]}</div><h3>${t}</h3><p>${d}</p></article>`).join("")+
-   `<article class="cta-cell"><div><h3>Free consultation</h3><p>Meet our experts with no obligation.</p></div><a class="tlink" href="contact-us.html">Book now ${PG.ic.arr}</a></article>`;
-  const W=[["chart","Solutions for every budget","Options across price ranges without compromising on quality."],
-  ["pin","Well-connected locations","Properties in parts of Karachi that are easy to live and work in."],
-  ["shield","Reliable since 1986","Nearly four decades serving Karachi's property market."],
-  ["user","Licensed guidance","Qualified agents with you from search to settlement."],
-  ["spark","Creative, practical ideas","Tailored strategies, not one-size-fits-all advice."],
-  ["wa","Reachable when you need us","Quick answers on call, email and WhatsApp."]];
-  document.getElementById("why").innerHTML=W.map(([i,t,d])=>`<div class="rv"><div class="ico">${PG.ic[i]}</div><div><h3>${t}</h3><p>${d}</p></div></div>`).join("");
-  if(PG.hasG){gsap.set("#why .rv",{opacity:0,y:28});ScrollTrigger.batch("#why .rv",{start:"top 88%",once:true,onEnter:e=>gsap.to(e,{opacity:1,y:0,duration:.9,stagger:.08,ease:"power3.out"})});}
+  const C=[
+    ["doc","Documentation","Simplifying the paperwork behind every property transaction. We help you navigate documentation with clarity, accuracy, and confidence."],
+    ["chart","Investment","Turn opportunities into informed investment decisions. We help you identify properties aligned with your financial goals and long-term vision."],
+    ["crane","Construction","Bringing your vision to life with quality craftsmanship and attention to detail. Creating spaces built to stand the test of time."],
+    ["user","Dedicated Brokerage","A dedicated property expert by your side at every step. From finding the right property to closing the deal, we make the journey seamless."],
+    ["handshake","Property Trading","Connecting the right properties with the right people. We simplify buying and selling through market knowledge and professional guidance."],
+    ["calendar","Project Management","From initial planning to final execution, we oversee every stage of your project with a focus on quality, efficiency, and timely delivery."]
+  ];
+  document.getElementById("core-grid").innerHTML=C.map(([i,t,d])=>`<article class="card rv"><div class="ico">${PG.ic[i]}</div><h3>${t}</h3><p>${d}</p></article>`).join("");
+
+  const O=[
+    ["home","Property listings","Verified homes, plots and commercial space for sale and rent."],
+    ["users","Expert consultation","Advice from people who have worked Karachi's market for decades."],
+    ["key","Property management","Buying, selling and renting handled on your behalf."],
+    ["truck","Relocation assistance","Help settling in when you move within Pakistan."],
+    ["spark","Smart solutions","Strategies tailored to buyers, sellers and investors."],
+    ["doc","Documentation","Title checks, transfers and the paperwork in between."],
+    ["chart","Financing guidance","Instalment planning and bank-ready verified titles."]
+  ];
+  document.getElementById("offer").innerHTML=O.map(([i,t,d])=>`<article class="card rv"><div class="ico">${PG.ic[i]}</div><h3>${t}</h3><p>${d}</p></article>`).join("")+
+   `<article class="card cta-card rv"><div><div class="ico" style="background:var(--navy);color:#F3F1EA">${PG.ic.wa}</div><h3>Free consultation</h3><p>Meet our experts with no obligation.</p></div><a class="tlink" href="contact-us.html">Book now ${PG.ic.arr}</a></article>`;
+
+  if(PG.hasG){
+    const cards=document.querySelectorAll("#core-grid .rv, #offer .rv");
+    gsap.set(cards,{opacity:0,y:34,rotationX:10,scale:.97,transformPerspective:1000});
+    ScrollTrigger.batch(cards,{start:"top 90%",once:true,onEnter:e=>gsap.to(e,{opacity:1,y:0,rotationX:0,scale:1,duration:.85,stagger:.07,ease:"power3.out"})});
+  }
 }
 </script>
 </body>

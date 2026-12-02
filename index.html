@@ -118,12 +118,9 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg
 .pillars a:hover{color:var(--navy);border-color:var(--navy)}
 .draw-wrap{position:relative;aspect-ratio:16/9.5;width:100%;max-width:none;margin-left:0}
 @media (min-width:1081px){.draw-wrap{height:min(72svh,660px);aspect-ratio:auto}}
-.hero-visual{position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;border:1px solid rgba(20,36,60,.2);background:var(--navy);box-shadow:0 36px 70px -40px rgba(20,36,60,.55)}
-.hero-visual img,.hero-visual video{width:100%;height:100%;object-fit:cover;display:block}
-.hero-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,36,60,.06) 0%,rgba(20,36,60,.58) 100%);pointer-events:none}
-.vid-ctl{position:absolute;top:14px;right:14px;z-index:4;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(20,36,60,.84);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(243,241,234,.24);color:#F3F1EA;font:700 11.5px var(--sans);cursor:pointer;letter-spacing:.04em;text-transform:uppercase;transition:background .25s}
-.vid-ctl:hover{background:var(--navy)}
-.vid-ctl i{width:7px;height:7px;border-radius:50%;background:#25D366;display:inline-block}
+.hero-visual{position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;border:1px solid rgba(20,36,60,.22);background:var(--navy) url('karachi_dha6_mansion.jpg') center/cover no-repeat;box-shadow:0 36px 70px -40px rgba(20,36,60,.55)}
+.hero-visual iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform:scale(1.18);pointer-events:none}
+.hero-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,36,60,.08) 0%,rgba(20,36,60,.48) 100%);pointer-events:none}
 .hero-inset{position:absolute;left:-24px;bottom:20px;z-index:3;width:168px;border-radius:16px;overflow:hidden;border:2px solid #F3F1EA;box-shadow:0 20px 44px -18px rgba(20,36,60,.65);background:var(--navy)}
 .hero-inset img{width:100%;height:104px;object-fit:cover;display:block}
 .hero-inset span{display:block;padding:7px 10px;font-size:11.5px;font-weight:700;color:#F3F1EA;background:var(--navy)}
@@ -322,19 +319,11 @@ form.inq .btn-p:hover{background:var(--navy-2)}
 
     <div class="draw-wrap">
       <div class="hero-visual">
-        <video id="heroMainVid" autoplay muted loop playsinline preload="metadata" poster="karachi_dha6_mansion.jpg">
-          <source src="website%20header%20animation.mp4" type="video/mp4">
-          <source src="3d%20animated%20building.mp4" type="video/mp4">
-        </video>
-        <button type="button" class="vid-ctl" id="vidCtl" aria-label="Pause or play hero video"><i></i><span>Live Showcase</span></button>
-      </div>
-      <div class="hero-inset" id="heroInset">
-        <img src="karachi_corporate_tower.jpg" alt="DHA Commercial Workspace, Karachi">
-        <span>DHA Phase 6 &amp; 8</span>
+        <iframe src="https://www.youtube.com/embed/2US8iZk-Z8o?autoplay=1&mute=1&loop=1&playlist=2US8iZk-Z8o&controls=0&rel=0&modestbranding=1&playsinline=1&showinfo=0" title="Clifton &amp; DHA Karachi Drone View" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
       <div class="hero-badge" id="heroBadge">
-        <b>Since 1986 · Karachi</b>
-        Title-Verified Real Estate &amp; Builds
+        <b>Clifton &amp; DHA · Karachi</b>
+        Real Aerial Showcase · Est. 1986
       </div>
     </div>
   </div>
@@ -442,17 +431,9 @@ form.inq .btn-p:hover{background:var(--navy-2)}
 <script src="assets/prime.js"></script>
 <script>
 {
-/* Home page only: hero video & controls, about reveal, contact form. Header, footer, contact details live in assets/prime.js */
+/* Home page only: hero reveal, legacy timeline, contact form. Header, footer, contact details live in assets/prime.js */
 PG.form(document.getElementById("inq"), { n: PG.V.req, p: PG.V.phone, e: PG.V.email, pu: PG.V.sel, m: PG.V.msg },
   v => "Hello Prime Group,\n\n" + Object.entries(v).filter(([k, x]) => x).map(([k, x]) => k === "Message" ? "\n" + x : k + ": " + x).join("\n"));
-
-const vid = document.getElementById("heroMainVid"), ctl = document.getElementById("vidCtl");
-if (vid && ctl) {
-  ctl.addEventListener("click", () => {
-    if (vid.paused) { vid.play(); ctl.querySelector("span").textContent = "Live Showcase"; }
-    else { vid.pause(); ctl.querySelector("span").textContent = "Paused"; }
-  });
-}
 
 const ms = [...document.querySelectorAll(".ms")];
 const setOn = i => ms.forEach((m, k) => m.classList.toggle("on", k <= i));
@@ -462,9 +443,7 @@ if (PG.hasG) {
   tl.from("#h1 .line-mask>span", { yPercent: 110, rotationX: 16, transformPerspective: 900, duration: 1, stagger: .11 })
     .fromTo("#what .rv", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .85, stagger: .09 }, "-=.65")
     .fromTo(".hero-visual", { scale: 1.06, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.2, ease: "power3.out" }, .15)
-    .from("#heroInset", { y: 28, opacity: 0, duration: .9 }, "-=.8")
     .from("#heroBadge", { y: 18, opacity: 0, duration: .8 }, "-=.65");
-  gsap.to("#heroInset", { y: -22, ease: "none", scrollTrigger: { trigger: "#what", start: "top top", end: "bottom top", scrub: true } });
   gsap.to(".ghost", { xPercent: -18, ease: "none", scrollTrigger: { trigger: "#legacy", start: "top bottom", end: "bottom top", scrub: true } });
 
   const mm = gsap.matchMedia();
