@@ -143,7 +143,7 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg
 .ghost{position:absolute;right:-2vw;top:40px;font-weight:800;font-size:clamp(160px,26vw,420px);line-height:.8;color:rgba(127,166,214,.07);pointer-events:none;user-select:none}
 .rail{position:relative;margin:0 max(5vw,20px);height:1px;background:rgba(127,166,214,.22)}
 .rail i{position:absolute;inset:0;background:var(--chalk);transform-origin:left;transform:scaleX(0)}
-.track{display:flex;gap:0;padding:0 0 90px}
+.track{display:flex;gap:0;padding:0 clamp(80px,18vw,280px) 90px 0}
 .ms{flex:0 0 min(46vw,560px);padding:44px max(5vw,20px) 0;position:relative}
 .ms::before{content:"";position:absolute;top:-6px;left:max(5vw,20px);width:11px;height:11px;border-radius:50%;background:var(--navy);border:1.5px solid var(--line);transition:background .4s,border-color .4s}
 .ms.on::before{background:var(--chalk);border-color:var(--chalk)}
@@ -304,11 +304,6 @@ form.inq .btn-p:hover{background:var(--navy-2)}
       <p class="kicker rv">What is Prime Group</p>
       <h1 id="h1"><span class="line-mask"><span>Karachi’s trusted</span></span><span class="line-mask"><span>real estate &amp;</span></span><span class="line-mask"><span>construction partner</span></span></h1>
       <p class="lead rv">Since 1986 we have helped Karachi buy, sell and build with confidence. One firm for verified property, turnkey construction and honest advice, from the first viewing to the day you get the keys.</p>
-      <div class="trust-pills rv"><span><b>✓</b> 100% Title-Verified</span><span><b>✓</b> Direct DHA Advisors</span><span><b>✓</b> Est. 1986 · Karachi</span></div>
-      <div class="ctas rv">
-        <a class="btn btn-p mag" href="find-property.html">Find dream property <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
-        <a class="btn btn-o mag" href="list-property.html">List your property</a>
-      </div>
       <div class="stats rv" role="list">
         <div class="stat" role="listitem"><b data-n="38">0</b><span>years of trust</span></div>
         <div class="stat" role="listitem"><b data-n="500">0</b><span>verified deals</span></div>
@@ -445,10 +440,14 @@ if (PG.hasG) {
   const mm = gsap.matchMedia();
   mm.add("(min-width: 900px)", () => {
     const track = document.getElementById("track");
-    const dist = () => Math.max(0, track.scrollWidth - innerWidth + 80);
+    const dist = () => Math.max(0, track.scrollWidth - innerWidth + 140);
     gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: {
-      trigger: "#pin", start: "top 16%", end: () => "+=" + (dist() + innerHeight * .55), pin: true, scrub: .65, anticipatePin: 1, invalidateOnRefresh: true,
-      onUpdate: self => { document.getElementById("rail").style.transform = `scaleX(${self.progress})`; setOn(Math.min(ms.length - 1, Math.floor(self.progress * ms.length * .999))); }
+      trigger: "#pin", start: "top 16%", end: () => "+=" + (dist() + innerHeight * .75), pin: true, scrub: .6, anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: self => {
+        document.getElementById("rail").style.transform = `scaleX(${self.progress})`;
+        const idx = self.progress >= 0.72 ? ms.length - 1 : Math.floor(self.progress * (ms.length - 0.35));
+        setOn(Math.min(ms.length - 1, idx));
+      }
     }});
   });
   mm.add("(max-width: 899px)", () => {

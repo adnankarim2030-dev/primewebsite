@@ -31,8 +31,7 @@
       <nav class="crumb rv" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Services</span></nav>
       <h1><span class="line-mask"><span>One partner for buying,</span></span><span class="line-mask"><span>selling and building</span></span></h1>
       <p class="lead rv">Brokerage, turnkey construction and property advice under one roof. Whether you are a first-time buyer, a seller or an investor, you deal with one accountable team from the first call to the final handover.</p>
-      <div class="trust-pills rv"><span><b>✓</b> Free Site Visit</span><span><b>✓</b> 100% Allotment Check</span><span><b>✓</b> Overseas Pakistani Desk</span></div>
-      <div class="ctas rv"><a class="btn btn-p mag" href="contact-us.html">Book a free consultation <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a><a class="btn btn-o" href="#core">Explore services</a></div>
+      <div class="ctas rv"><a class="btn btn-p mag" href="#consultation">Book a free consultation <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a><a class="btn btn-o" href="#core">Explore services</a></div>
     </div>
     <div class="hero-stage">
       <div class="hero-visual">
@@ -53,42 +52,47 @@
 <section class="band white" id="core">
   <div class="wrap">
     <div class="head">
-      <div><p class="kicker rv">Core services</p><h2 class="rv">Every great property decision begins with the right advice.</h2></div>
-      <p class="lead rv">Get expert guidance tailored to your needs, goals, and aspirations.</p>
+      <div><p class="kicker rv">Core services</p><h2 class="rv">What We Offer</h2></div>
+      <p class="lead rv">Every great property decision begins with the right advice. Get expert guidance tailored to your needs, goals, and aspirations.</p>
     </div>
     <div id="core-splits"></div>
   </div>
 </section>
 
-<section class="band navy">
-  <div class="wrap">
-    <div class="head">
-      <div><p class="kicker rv">What we offer</p><h2 class="rv">Everything around your property, handled</h2></div>
-      <p class="lead rv">Beyond buying, selling and building, we take care of the services that usually fall between the cracks.</p>
+<section class="band" id="consultation">
+  <div class="wrap" style="max-width:920px">
+    <div class="head solo">
+      <p class="kicker rv">Start a conversation</p>
+      <h2 class="rv">Request a consultation</h2>
+      <p class="lead rv">Share a few details about your plot, property or project and our advisory &amp; construction team will arrange a free consultation.</p>
     </div>
-    <div id="offer-splits"></div>
-  </div>
-</section>
-
-<section class="band white">
-  <div class="wrap faqwrap">
-    <div><p class="kicker rv">Questions</p><h2 class="rv">Frequently asked</h2><p class="lead rv" style="margin-top:16px">Can't find your answer? <a href="contact-us.html">Talk to our team</a>.</p></div>
-    <div class="faq rv">
-      <details><summary>Is the first consultation really free?<i></i></summary><div class="ans">Yes. The first meeting with our advisory team is free and carries no obligation. We use it to understand what you need and tell you honestly how we can help.</div></details>
-      <details><summary>How do you verify a property's title?<i></i></summary><div class="ans">Before a property is listed or shown, we check the title documents and allotment papers with the relevant authority and confirm the seller's ownership. We share what we find with you before you commit.</div></details>
-      <details><summary>Which areas of Karachi do you cover?<i></i></summary><div class="ans">Our core markets are DHA, Clifton, Bahria Town and PECHS, and we also handle property in North Nazimabad, Gulshan-e-Iqbal, Bahadurabad, Shahrah-e-Faisal and other parts of the city.</div></details>
-      <details><summary>Can you help me get home financing?<i></i></summary><div class="ans">We can estimate instalments with you, explain typical bank requirements and prepare the verified title paperwork banks ask for. Final approval and rates are decided by the bank.</div></details>
-      <details><summary>Can you manage my property while I am abroad?<i></i></summary><div class="ans">Yes. Our property management service covers buying, selling and renting on your behalf, with regular updates by WhatsApp and email.</div></details>
-    </div>
-  </div>
-</section>
-
-<section class="band" style="padding-top:0">
-  <div class="wrap">
-    <div class="cta rv">
-      <div><h2>Let's craft your ideal home</h2><p>Find a property, plan a build or simply get a second opinion. Our team is a message away.</p></div>
-      <div class="ctas"><a class="btn btn-l mag" href="contact-us.html">Discover more</a><a class="btn btn-ol" href="find-property.html">Find properties</a></div>
-    </div>
+    <form class="form rv" id="qf" novalidate>
+      <div class="fields">
+        <h3>Request a construction &amp; property consultation</h3>
+        <p class="sub">Fields marked optional can be left blank.</p>
+        <div class="row">
+          <div class="f"><input id="qn" name="Name" placeholder=" " autocomplete="name"><label for="qn">Full name</label><small class="e">Enter your name.</small></div>
+          <div class="f"><input id="qp" name="Phone" type="tel" placeholder=" " autocomplete="tel"><label for="qp">Phone / WhatsApp</label><small class="e">Enter a number we can call or message.</small></div>
+        </div>
+        <div class="row">
+          <div class="f"><select id="qs" name="Scope"><option value="" selected disabled hidden></option><option>Property consultation</option><option>Complete turnkey build</option><option>Architectural design only</option><option>Grey structure only</option><option>Finishing / renovation</option><option>Project management</option><option>Documentation &amp; investment</option></select><label for="qs">What do you need?</label><small class="e">Choose a service.</small></div>
+          <div class="f"><input id="ql" name="Location" placeholder=" "><label for="ql">Area / plot location (e.g. DHA Phase 7)</label><small class="e">Tell us the location.</small></div>
+        </div>
+        <div class="row">
+          <div class="f"><input id="qa" name="Plot size" placeholder=" "><label for="qa">Plot / property size (optional)</label></div>
+          <div class="f"><select id="qb" name="Budget"><option value="" selected></option><option>Not decided yet</option><option>Under PKR 3 Crore</option><option>PKR 3 – 6 Crore</option><option>PKR 6 – 10 Crore</option><option>Above PKR 10 Crore</option></select><label for="qb">Budget (optional)</label></div>
+        </div>
+        <div class="f"><textarea id="qm" name="Details" placeholder=" "></textarea><label for="qm">Anything else we should know? (optional)</label></div>
+        <button class="btn btn-p submit" type="submit">Request consultation <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
+      </div>
+      <div class="done" role="status" aria-live="polite">
+        <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" stroke="#D9D8CC" stroke-width="1.5"/><path d="M20 33l8 8 16-17" stroke="#14243C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Request ready</h3>
+        <p>Send it on WhatsApp and our team will get back to you right away.</p>
+        <a class="btn btn-wa" data-wa-send href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+        <p style="margin-top:14px"><a href="#" data-again>Start again</a></p>
+      </div>
+    </form>
   </div>
 </section>
 </main>
@@ -111,31 +115,24 @@
     </div>`).join("");
 
   const CORE = [
-    ["01 · Core Service", "Documentation", "Simplifying the paperwork behind every property transaction. We help you navigate documentation with clarity, accuracy, and confidence.", "karachi_architectural_design.jpg", "Clarity & accuracy", "contact-us.html", "Talk to our documentation desk"],
-    ["02 · Core Service", "Investment", "Turn opportunities into informed investment decisions. We help you identify properties aligned with your financial goals and long-term vision.", "karachi_corporate_tower.jpg", "Long-term growth", "find-property.html", "Explore verified opportunities"],
-    ["03 · Core Service", "Construction", "Bringing your vision to life with quality craftsmanship and attention to detail. Creating spaces built to stand the test of time.", "karachi_highrise_build.jpg", "Quality craftsmanship", "construction.html", "Explore construction & builds"],
-    ["04 · Core Service", "Dedicated Brokerage", "A dedicated property expert by your side at every step. From finding the right property to closing the deal, we make the journey seamless.", "karachi_dha6_mansion.jpg", "End-to-end guidance", "find-property.html", "Browse verified listings"],
-    ["05 · Core Service", "Property Trading", "Connecting the right properties with the right people. We simplify buying and selling through market knowledge and professional guidance.", "karachi_clifton_penthouse.jpg", "Buying & selling", "list-property.html", "List or trade a property"],
-    ["06 · Core Service", "Project Management", "From initial planning to final execution, we oversee every stage of your project with a focus on quality, efficiency, and timely delivery.", "karachi_construction_site.jpg", "Timely delivery", "construction.html#quote", "Request a project consultation"]
+    ["01 · What We Offer", "Consultation", "Every great property decision begins with the right advice. Get expert guidance tailored to your needs, goals, and aspirations.", "karachi_about_hq.jpg", "Expert guidance", "#consultation", "Request a free consultation"],
+    ["02 · What We Offer", "Documentation", "Simplifying the paperwork behind every property transaction. We help you navigate documentation with clarity, accuracy, and confidence.", "karachi_architectural_design.jpg", "Clarity & accuracy", "#consultation", "Talk to our documentation desk"],
+    ["03 · What We Offer", "Investment", "Turn opportunities into informed investment decisions. We help you identify properties aligned with your financial goals and long-term vision.", "karachi_corporate_tower.jpg", "Long-term growth", "find-property.html", "Explore verified opportunities"],
+    ["04 · What We Offer", "Construction", "Bringing your vision to life with quality craftsmanship and attention to detail. Creating spaces built to stand the test of time.", "karachi_highrise_build.jpg", "Quality craftsmanship", "construction.html", "Explore construction & builds"],
+    ["05 · What We Offer", "Dedicated Brokerage", "A dedicated property expert by your side at every step. From finding the right property to closing the deal, we make the journey seamless.", "karachi_dha6_mansion.jpg", "End-to-end guidance", "find-property.html", "Browse verified listings"],
+    ["06 · What We Offer", "Property Trading", "Connecting the right properties with the right people. We simplify buying and selling through market knowledge and professional guidance.", "karachi_clifton_penthouse.jpg", "Buying & selling", "list-property.html", "List or trade a property"],
+    ["07 · What We Offer", "Project Management", "From initial planning to final execution, we oversee every stage of your project with a focus on quality, efficiency, and timely delivery.", "karachi_construction_site.jpg", "Timely delivery", "#consultation", "Request a project consultation"]
   ];
   document.getElementById("core-splits").innerHTML = mkSplit(CORE);
 
-  const OFFER = [
-    ["What we offer · 01", "Property listings", "Verified homes, plots and commercial space for sale and rent.", "karachi_clifton_apt.jpg", "Title-verified inventory", "find-property.html", "See current listings"],
-    ["What we offer · 02", "Expert consultation", "Advice from people who have worked Karachi's market for decades.", "karachi_about_hq.jpg", "Direct Karachi advisors", "contact-us.html", "Book a free consultation"],
-    ["What we offer · 03", "Property management", "Buying, selling and renting handled on your behalf.", "karachi_dha_villa.jpg", "Hands-free management", "contact-us.html", "Enquire about management"],
-    ["What we offer · 04", "Relocation assistance", "Help settling in when you move within Pakistan.", "karachi_bahria_villa.jpg", "Seamless settling-in", "contact-us.html", "Get relocation support"],
-    ["What we offer · 05", "Smart solutions", "Strategies tailored to buyers, sellers and investors.", "karachi_pechs_tower.jpg", "Tailored strategies", "contact-us.html", "Talk to an advisor"],
-    ["What we offer · 06", "Documentation", "Title checks, transfers and the paperwork in between.", "karachi_architectural_design.jpg", "Verified before you sign", "contact-us.html", "Verify a property title"],
-    ["What we offer · 07", "Financing guidance", "Instalment planning and bank-ready verified titles.", "karachi_turnkey_bungalow.jpg", "Bank-ready titles", "contact-us.html", "Request financing guidance"]
-  ];
-  document.getElementById("offer-splits").innerHTML = mkSplit(OFFER);
+  PG.form(document.getElementById("qf"),{qn:PG.V.req,qp:PG.V.phone,qs:PG.V.sel,ql:PG.V.req},
+    v=>"Hello Prime Group, I'd like to request a consultation.\n\n"+Object.entries(v).filter(([k,x])=>x).map(([k,x])=>k+": "+x).join("\n"));
 
   if (PG.hasG) {
-    const els = document.querySelectorAll("#core-splits .rv, #offer-splits .rv");
+    const els = document.querySelectorAll("#core-splits .rv");
     gsap.set(els, { opacity: 0, y: 34, rotationX: 10, transformPerspective: 1000 });
     ScrollTrigger.batch(els, { start: "top 90%", once: true, onEnter: e => gsap.to(e, { opacity: 1, y: 0, rotationX: 0, duration: .85, stagger: .08, ease: "power3.out" }) });
-    document.querySelectorAll("#core-splits .panel.photo img, #offer-splits .panel.photo img").forEach(img => {
+    document.querySelectorAll("#core-splits .panel.photo img").forEach(img => {
       gsap.fromTo(img, { scale: 1.12 }, { scale: 1, duration: 1.15, ease: "power3.out", scrollTrigger: { trigger: img.closest(".panel"), start: "top 88%", once: true } });
     });
   }
