@@ -106,8 +106,8 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg
 .hero{min-height:calc(100svh - 46px);display:flex;align-items:center;padding:104px 0 48px;overflow:hidden;position:relative;background:var(--navy) url('karachi_dha6_mansion.jpg') center/cover no-repeat;color:#F3F1EA;isolation:isolate}
 .hero::before{display:none}
 .hero-bg-vid{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.hero-bg-vid iframe{position:absolute;top:50%;left:50%;width:max(100vw,178vh);height:max(100vh,56.5vw);transform:translate(-50%,-50%) scale(1.16);border:0;pointer-events:none}
-.hero-bg-vid::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(20,36,60,.86) 0%,rgba(20,36,60,.66) 52%,rgba(20,36,60,.36) 100%)}
+.hero-bg-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero-bg-vid::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(20,36,60,.84) 0%,rgba(20,36,60,.62) 52%,rgba(20,36,60,.34) 100%)}
 .hero .wrap{position:relative;z-index:2}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,3.5vw,56px);align-items:end}
 .hero .kicker{color:var(--glow)}
@@ -294,7 +294,10 @@ form.inq .btn-p:hover{background:var(--navy-2)}
 <!-- SECTION 1 — WHAT IS PRIME GROUP -->
 <section class="sheet hero" id="what">
   <div class="hero-bg-vid" aria-hidden="true">
-    <iframe src="https://www.youtube.com/embed/WmONx7GwCcY?autoplay=1&mute=1&loop=1&playlist=WmONx7GwCcY&start=25&controls=0&rel=0&modestbranding=1&playsinline=1&showinfo=0" title="Clifton Blocks 1 &amp; 2 Karachi Real Widescreen View" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <video autoplay muted loop playsinline preload="auto" poster="karachi_dha6_mansion.jpg">
+      <source src="hero-construction.mp4" type="video/mp4">
+      <source src="https://assets.mixkit.co/videos/25480/25480-720.mp4" type="video/mp4">
+    </video>
   </div>
   <div class="wrap hero-grid">
     <div>
