@@ -67,7 +67,7 @@
         <a href="construction.html"${cur("construction")}>Real Estate &amp; Construction</a>
         <a href="services.html"${cur("services")}>Services</a>
         <div class="dd${ddCur(["find", "list"])}">
-          <button type="button" aria-haspopup="true">Find Properties ${ic.car}</button>
+          <button type="button" aria-haspopup="true">Properties ${ic.car}</button>
           <div class="dd-menu">
             <a href="find-property.html"${cur("find")}><b>Find Dream Property</b><span>Search by area, budget and size</span></a>
             <a href="list-property.html"${cur("list")}><b>List Your Properties</b><span>Sell or rent out through Prime Group</span></a>
@@ -88,7 +88,7 @@
       <a href="index.html">Home</a><a href="about.html">About</a>
       <a href="construction.html">Real Estate &amp; Construction</a>
       <a href="services.html">Services</a>
-      <a href="find-property.html">Find Properties</a>
+      <a href="find-property.html">Properties</a>
       <a class="sub" href="find-property.html">Find Dream Property</a>
       <a class="sub" href="list-property.html">List Your Properties</a>
       <a href="contact-us.html">Contact Us</a>
